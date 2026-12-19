@@ -23,7 +23,7 @@ jobs:
           zip -r dist/power-bi-project.zip powerbi -x "powerbi/report_generator/*"
           zip -r dist/reports-and-docs.zip reports docs README.md PROJECT_MAP.md
       - name: Publish the release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: dist/*.zip
           generate_release_notes: true
