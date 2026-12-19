@@ -1,0 +1,18 @@
+/// One product category. Use for category slicers.
+table dim_family
+	lineageTag: 064a08ae-d0ec-4efa-81e6-46ebfeedf2f3
+
+	column family
+		dataType: string
+		lineageTag: f9933e58-cf4b-447d-b51d-b7ee63d2008b
+		sourceColumn: family
+
+	column family_name
+		dataType: string
+		lineageTag: 3fbe5e2e-16a8-4f44-8f67-85940c5ddf17
+		sourceColumn: family_name
+
+	partition dim_family = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("dim_family.csv"), {{"family", type text}, {"family_name", type text}}, "en-US") in T
+

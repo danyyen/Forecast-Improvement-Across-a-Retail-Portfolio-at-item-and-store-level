@@ -1,0 +1,73 @@
+/// One item with its segment, treatment and lead group. Filter by dim_family, not by the family column here.
+table dim_item
+	lineageTag: 7f90c319-ec85-4ae2-9e24-e0e48081ad5a
+
+	column item_nbr
+		dataType: int64
+		formatString: 0
+		lineageTag: 265f4044-094d-48b5-bf61-cf3fe8b3246d
+		summarizeBy: none
+		sourceColumn: item_nbr
+
+	column family
+		dataType: string
+		isHidden
+		lineageTag: defd45c3-bd8a-471c-8042-667d9b80352b
+		sourceColumn: family
+
+	column perishable
+		dataType: boolean
+		lineageTag: c3069830-7469-4621-85b2-bb8ab1264dad
+		sourceColumn: perishable
+
+	column abc
+		dataType: string
+		lineageTag: 9ce6d83c-b244-4380-99d5-6b2d6839a997
+		sourceColumn: abc
+
+	column xyz
+		dataType: string
+		lineageTag: e14a59c9-4149-4a9a-96eb-f389208ad338
+		sourceColumn: xyz
+
+	column promo_class
+		dataType: string
+		lineageTag: 552f0ad8-d8c6-4f31-887e-7372fa770a11
+		sourceColumn: promo_class
+
+	column seasonal_class
+		dataType: string
+		lineageTag: 0fba7a99-76c0-4758-af28-ae849a6a46c4
+		sourceColumn: seasonal_class
+
+	column treatment
+		dataType: string
+		lineageTag: 958282eb-9ec6-46ee-aac2-2c78760fbde0
+		sourceColumn: treatment
+
+	column run_rate_year
+		dataType: double
+		formatString: #,##0
+		lineageTag: 195d6fc4-4add-4fa9-9f90-9ff49f9855f4
+		sourceColumn: run_rate_year
+
+	column lead_group
+		dataType: string
+		lineageTag: 7e72a17b-f9fe-4534-b801-0db2035330f8
+		sourceColumn: lead_group
+
+	column in_forecast
+		dataType: boolean
+		lineageTag: 25beca31-13ad-4be3-921e-b4449aee821d
+		sourceColumn: in_forecast
+
+	/// Backtest lean of the item: consistently low, consistently high, balanced, or not scored. Lets planners filter items by lean.
+	column backtest_lean = COALESCE ( LOOKUPVALUE ( fact_item_accuracy[lean], fact_item_accuracy[item_nbr], dim_item[item_nbr] ), "not scored" )
+		dataType: string
+		lineageTag: b440c8d6-6c41-47ac-8937-a6a16d70667e
+		summarizeBy: none
+
+	partition dim_item = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("dim_item.csv"), {{"item_nbr", Int64.Type}, {"family", type text}, {"perishable", type logical}, {"abc", type text}, {"xyz", type text}, {"promo_class", type text}, {"seasonal_class", type text}, {"treatment", type text}, {"run_rate_year", type number}, {"lead_group", type text}, {"in_forecast", type logical}}, "en-US") in T
+

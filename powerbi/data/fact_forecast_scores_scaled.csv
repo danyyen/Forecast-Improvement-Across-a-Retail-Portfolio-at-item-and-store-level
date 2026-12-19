@@ -1,0 +1,26 @@
+kind_of_demand,method,scaled_error_mase,cells_scored
+all,Repeat last week,1.6484,2276037
+all,Benchmark: 13 week average with calendar,1.4301,2276037
+all,Champion: machine learning,1.4338,2276037
+all,"Croston, for slow sellers",1.4182,2276037
+all,"TSB, for slow sellers",1.406,2276037
+steady,Repeat last week,1.493,1768522
+steady,Benchmark: 13 week average with calendar,1.2789,1768522
+steady,Champion: machine learning,1.256,1768522
+steady,"Croston, for slow sellers",1.2545,1768522
+steady,"TSB, for slow sellers",1.2617,1768522
+variable,Repeat last week,1.6617,262330
+variable,Benchmark: 13 week average with calendar,1.2988,262330
+variable,Champion: machine learning,1.1304,262330
+variable,"Croston, for slow sellers",1.2329,262330
+variable,"TSB, for slow sellers",1.3286,262330
+occasional,Repeat last week,2.6679,155080
+occasional,Benchmark: 13 week average with calendar,2.6411,155080
+occasional,Champion: machine learning,3.0336,155080
+occasional,"Croston, for slow sellers",2.8741,155080
+occasional,"TSB, for slow sellers",2.4849,155080
+lumpy,Repeat last week,2.6474,90105
+lumpy,Benchmark: 13 week average with calendar,2.4147,90105
+lumpy,Champion: machine learning,2.6927,90105
+lumpy,"Croston, for slow sellers",2.3512,90105
+lumpy,"TSB, for slow sellers",2.349,90105

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "demand_planning_model"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6f9d51b2-26b3-4b98-ab46-27fbc9bb9c26"
+  }
+}

@@ -1,0 +1,405 @@
+{
+ "dim_item": {
+  "rows": 4035,
+  "columns": [
+   "item_nbr",
+   "family",
+   "perishable",
+   "abc",
+   "xyz",
+   "promo_class",
+   "seasonal_class",
+   "treatment",
+   "run_rate_year",
+   "lead_group",
+   "in_forecast"
+  ]
+ },
+ "dim_family": {
+  "rows": 33,
+  "columns": [
+   "family",
+   "family_name"
+  ]
+ },
+ "dim_week": {
+  "rows": 126,
+  "columns": [
+   "week_start",
+   "period",
+   "forecast_week",
+   "year",
+   "month_number",
+   "month"
+  ]
+ },
+ "fact_history_family_week": {
+  "rows": 3599,
+  "columns": [
+   "week_start",
+   "family",
+   "units"
+  ]
+ },
+ "fact_forecast": {
+  "rows": 46308,
+  "columns": [
+   "item_nbr",
+   "week_start",
+   "horizon",
+   "forecast",
+   "low",
+   "high"
+  ]
+ },
+ "fact_shipment_plan": {
+  "rows": 46308,
+  "columns": [
+   "item_nbr",
+   "week",
+   "week_start",
+   "forecast",
+   "planned_shipment_units",
+   "expected_stock_at_week_end",
+   "chance_of_stockout",
+   "expected_lost_units"
+  ]
+ },
+ "fact_stockout_risk": {
+  "rows": 3859,
+  "columns": [
+   "item_nbr",
+   "sim_lead_time_weeks",
+   "promotion_known",
+   "sim_start_cover_weeks",
+   "forecast_12_weeks",
+   "chance_of_any_stockout",
+   "worst_week_chance",
+   "worst_week",
+   "expected_lost_units",
+   "lost_units_pct_of_demand",
+   "safety_stock_units",
+   "planner_queue_rank"
+  ]
+ },
+ "fact_planner_queue": {
+  "rows": 100,
+  "columns": [
+   "rank",
+   "item_nbr",
+   "units_at_stake",
+   "main_reason",
+   "reasons",
+   "forecast_2wk",
+   "promotion_units",
+   "heavy_store_weeks",
+   "light_store_weeks",
+   "check_gap_units",
+   "lean",
+   "lean_units",
+   "low_2wk",
+   "high_2wk",
+   "lift_note"
+  ]
+ },
+ "fact_item_accuracy": {
+  "rows": 3583,
+  "columns": [
+   "item_nbr",
+   "units_scored",
+   "wape",
+   "bias",
+   "forecast_dates_scored",
+   "dates_under_forecast",
+   "dates_over_forecast",
+   "lean",
+   "abs_error_units",
+   "signed_error_units"
+  ]
+ },
+ "fact_item_horizon_accuracy": {
+  "rows": 42996,
+  "columns": [
+   "item_nbr",
+   "weeks_ahead",
+   "units_scored",
+   "abs_error_units",
+   "signed_error_units"
+  ]
+ },
+ "fact_backtest_by_cycle": {
+  "rows": 28664,
+  "columns": [
+   "item_nbr",
+   "forecast_date",
+   "actual_units",
+   "forecast_units",
+   "abs_error_units"
+  ]
+ },
+ "fact_supply_by_family_week": {
+  "rows": 396,
+  "columns": [
+   "family",
+   "week",
+   "forecast_units",
+   "orders_units",
+   "run_rate_units",
+   "forecast_vs_run_rate_pct",
+   "orders_vs_run_rate_pct",
+   "week_start"
+  ]
+ },
+ "fact_supply_by_week": {
+  "rows": 12,
+  "columns": [
+   "week",
+   "week_start",
+   "forecast_units",
+   "orders_units",
+   "expected_stock_units",
+   "run_rate_units",
+   "forecast_vs_run_rate_pct",
+   "orders_vs_run_rate_pct"
+  ]
+ },
+ "fact_asks": {
+  "rows": 18,
+  "columns": [
+   "ask",
+   "option",
+   "fill_rate_pct",
+   "lost_units_pct_of_demand",
+   "lost_share_change_points",
+   "units_recovered_vs_reference",
+   "safety_stock_units",
+   "safety_stock_change_units",
+   "extra_orders_12_weeks",
+   "extra_orders_first_4_weeks"
+  ]
+ },
+ "fact_option_runs": {
+  "rows": 14,
+  "columns": [
+   "ask",
+   "option",
+   "fill_rate_pct",
+   "lost_units",
+   "lost_units_pct_of_demand",
+   "safety_stock_units",
+   "average_stock_weeks_of_cover",
+   "units_ordered_12_weeks",
+   "orders_vs_run_rate_pct",
+   "first_4_weeks_orders_vs_run_rate_pct",
+   "peak_week",
+   "peak_week_orders_vs_run_rate_pct"
+  ]
+ },
+ "fact_option_orders_by_week": {
+  "rows": 168,
+  "columns": [
+   "ask",
+   "option",
+   "week",
+   "orders_units",
+   "week_start"
+  ]
+ },
+ "fact_calendar_lock": {
+  "rows": 3,
+  "columns": [
+   "calendar_locked_weeks_ahead",
+   "saved_fresh",
+   "saved_ambient",
+   "saved_hardlines",
+   "saved_units",
+   "safety_stock_units",
+   "saved_pct_of_safety_stock"
+  ]
+ },
+ "fact_list_coverage": {
+  "rows": 9,
+  "columns": [
+   "list",
+   "items",
+   "overlap_with_queue",
+   "share_of_expected_lost_units_pct"
+  ]
+ },
+ "fact_scenarios": {
+  "rows": 9,
+  "columns": [
+   "kind",
+   "scenario",
+   "fill_rate_pct",
+   "lost_units",
+   "lost_units_pct_of_demand",
+   "items_with_a_stockout_week_over_20pct",
+   "share_of_items_pct",
+   "average_chance_of_a_stockout_in_a_week_pct",
+   "units_ordered_12_weeks",
+   "average_stock_weeks_of_cover",
+   "safety_stock_units"
+  ]
+ },
+ "fact_scenarios_by_week": {
+  "rows": 108,
+  "columns": [
+   "scenario",
+   "week",
+   "week_start",
+   "share_of_items_short_pct",
+   "lost_units",
+   "demand_units",
+   "orders_units"
+  ]
+ },
+ "fact_service_curve": {
+  "rows": 9,
+  "columns": [
+   "policy",
+   "target",
+   "windows",
+   "cycle_service",
+   "fill_rate",
+   "cover_weeks",
+   "safety_units",
+   "demand_units"
+  ]
+ },
+ "fact_forecast_accuracy_by_horizon": {
+  "rows": 14,
+  "columns": [
+   "level",
+   "weeks_ahead",
+   "accuracy_model",
+   "accuracy_benchmark"
+  ]
+ },
+ "fact_forecast_value_added": {
+  "rows": 60,
+  "columns": [
+   "reading",
+   "layer",
+   "layer_name",
+   "series_weeks",
+   "wape_pct",
+   "accuracy_pct",
+   "bias_pct",
+   "gain_points",
+   "share_of_units_pct"
+  ]
+ },
+ "fact_promo_uplift": {
+  "rows": 68,
+  "columns": [
+   "kind_of_group",
+   "group",
+   "effect",
+   "log_effect",
+   "std_error",
+   "uplift_pct",
+   "low_pct",
+   "high_pct",
+   "shelf_weeks",
+   "shelves",
+   "weeks_with_effect",
+   "net_extra_units_share_of_group_units_pct",
+   "extra_units_in_effect_weeks"
+  ]
+ },
+ "fact_promo_split_weekly": {
+  "rows": 2,
+  "columns": [
+   "week_start",
+   "series_split",
+   "series_light",
+   "series_heavy",
+   "forecast",
+   "baseline",
+   "promotion_effect",
+   "series_with_negative_effect",
+   "production_forecast_all_series",
+   "split_share_of_forecast_pct",
+   "promotion_share_of_forecast_pct"
+  ]
+ },
+ "fact_sim_assumptions": {
+  "rows": 12,
+  "columns": [
+   "assumption",
+   "value",
+   "meaning"
+  ]
+ },
+ "fact_break_even": {
+  "rows": 16,
+  "columns": [
+   "ask",
+   "option",
+   "comparison",
+   "extra_safety_stock_units",
+   "extra_orders_12_weeks",
+   "sales_won_back_units",
+   "units_per_unit_won_back",
+   "reads_as"
+  ]
+ },
+ "fact_sensitivity": {
+  "rows": 8,
+  "columns": [
+   "setting",
+   "kind",
+   "lost_pct_at_95",
+   "lost_pct_at_99",
+   "safety_stock_at_95_units",
+   "stock_ratio_99_vs_95",
+   "stock_per_unit_won_back_95_to_97",
+   "stock_per_unit_won_back_97_to_99",
+   "stock_per_unit_won_back_95_to_99",
+   "lost_pct_reacting_in_1_week",
+   "lost_pct_never_reacting",
+   "points_lost_per_week_of_delay",
+   "peak_week_orders_vs_run_rate_when_reacting_in_1_week",
+   "queue_share_of_lost_pct",
+   "queue_plus_top50_share_of_lost_pct",
+   "share_of_loss_from_late_deliveries_pct"
+  ]
+ },
+ "fact_order_lots": {
+  "rows": 5,
+  "columns": [
+   "lot_weeks_of_forecast",
+   "fill_rate_pct",
+   "lost_units_pct_of_demand",
+   "average_stock_weeks_of_cover",
+   "safety_stock_units",
+   "units_ordered_12_weeks",
+   "orders_per_item_12_weeks",
+   "average_order_weeks_of_forecast",
+   "peak_week_orders_vs_run_rate_pct"
+  ]
+ },
+ "fact_forecast_scores_scaled": {
+  "rows": 25,
+  "columns": [
+   "kind_of_demand",
+   "method",
+   "scaled_error_mase",
+   "cells_scored"
+  ]
+ },
+ "fact_forecast_scores_ranges": {
+  "rows": 4,
+  "columns": [
+   "level",
+   "method",
+   "share_inside_range",
+   "range_width_pct_of_units",
+   "interval_score_pct_of_units",
+   "quantile_loss_10th_pct_of_units",
+   "quantile_loss_90th_pct_of_units",
+   "quantile_loss_average_pct_of_units"
+  ]
+ }
+}

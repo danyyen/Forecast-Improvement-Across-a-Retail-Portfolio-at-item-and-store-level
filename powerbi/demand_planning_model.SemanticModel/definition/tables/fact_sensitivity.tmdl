@@ -1,0 +1,115 @@
+/// Key results with one simulated input moved at a time. Simulated.
+table fact_sensitivity
+	lineageTag: cb178b4d-e54d-4573-a882-67c2af35357e
+
+	column setting
+		dataType: string
+		lineageTag: 0b3a7fe3-63bf-4e47-8487-75180929be26
+		sourceColumn: setting
+
+	column kind
+		dataType: string
+		lineageTag: f2e60440-bedf-49c3-8178-49e9e547fcd4
+		sourceColumn: kind
+
+	column lost_pct_at_95
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: b6f41a86-8995-412d-bd3a-1cf624489906
+		summarizeBy: average
+		sourceColumn: lost_pct_at_95
+
+	column lost_pct_at_99
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: e0e4ea33-3aeb-43c3-8107-17884b8fa329
+		summarizeBy: average
+		sourceColumn: lost_pct_at_99
+
+	column safety_stock_at_95_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 6a86cd13-88ff-47cd-b8e3-24e9c238388b
+		sourceColumn: safety_stock_at_95_units
+
+	column stock_ratio_99_vs_95
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 3d61fda6-6dba-4f43-9b7b-c3dc28ca967a
+		summarizeBy: average
+		sourceColumn: stock_ratio_99_vs_95
+
+	column stock_per_unit_won_back_95_to_97
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: b2f64518-d76f-49c3-a9cb-f1b388089075
+		summarizeBy: average
+		sourceColumn: stock_per_unit_won_back_95_to_97
+
+	column stock_per_unit_won_back_97_to_99
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 87e4974b-da36-4cc4-a728-c12c811644f6
+		summarizeBy: average
+		sourceColumn: stock_per_unit_won_back_97_to_99
+
+	column stock_per_unit_won_back_95_to_99
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: e9cab881-ff02-4c6d-a8a3-4e421f504372
+		summarizeBy: average
+		sourceColumn: stock_per_unit_won_back_95_to_99
+
+	column lost_pct_reacting_in_1_week
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 7751e2f2-df3e-4b76-b7b6-2c3dde93df8e
+		summarizeBy: average
+		sourceColumn: lost_pct_reacting_in_1_week
+
+	column lost_pct_never_reacting
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 2650181f-2e11-4157-830e-b3e6ca20ceb3
+		summarizeBy: average
+		sourceColumn: lost_pct_never_reacting
+
+	column points_lost_per_week_of_delay
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 073897c8-f492-4dc3-8582-9ff50070b2fa
+		summarizeBy: average
+		sourceColumn: points_lost_per_week_of_delay
+
+	column peak_week_orders_vs_run_rate_when_reacting_in_1_week
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 73ec32f8-6015-48e9-910d-c7a098de52dd
+		summarizeBy: average
+		sourceColumn: peak_week_orders_vs_run_rate_when_reacting_in_1_week
+
+	column queue_share_of_lost_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 0e5b7181-b5cf-4f27-850c-a381904b604b
+		summarizeBy: average
+		sourceColumn: queue_share_of_lost_pct
+
+	column queue_plus_top50_share_of_lost_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 31e647b7-5c25-4fef-a695-a28f31fd40ae
+		summarizeBy: average
+		sourceColumn: queue_plus_top50_share_of_lost_pct
+
+	column share_of_loss_from_late_deliveries_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 6766301d-0d3f-47ea-986c-c00006df9595
+		summarizeBy: average
+		sourceColumn: share_of_loss_from_late_deliveries_pct
+
+	partition fact_sensitivity = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_sensitivity.csv"), {{"setting", type text}, {"kind", type text}, {"lost_pct_at_95", type number}, {"lost_pct_at_99", type number}, {"safety_stock_at_95_units", type number}, {"stock_ratio_99_vs_95", type number}, {"stock_per_unit_won_back_95_to_97", type number}, {"stock_per_unit_won_back_97_to_99", type number}, {"stock_per_unit_won_back_95_to_99", type number}, {"lost_pct_reacting_in_1_week", type number}, {"lost_pct_never_reacting", type number}, {"points_lost_per_week_of_delay", type number}, {"peak_week_orders_vs_run_rate_when_reacting_in_1_week", type number}, {"queue_share_of_lost_pct", type number}, {"queue_plus_top50_share_of_lost_pct", type number}, {"share_of_loss_from_late_deliveries_pct", type number}}, "en-US") in T
+

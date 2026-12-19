@@ -1,0 +1,89 @@
+/// Promotion lift by group, with low and high bounds.
+table fact_promo_uplift
+	lineageTag: 24232099-cc15-417e-8f63-e1606ae96ba9
+
+	column kind_of_group
+		dataType: string
+		lineageTag: d9ea1912-2c7e-46a5-9620-f60dc3bb6a83
+		sourceColumn: kind_of_group
+
+	column group
+		dataType: string
+		lineageTag: 7b97c0c2-5e94-4352-98e7-e015708b5f5e
+		sourceColumn: group
+
+	column effect
+		dataType: string
+		lineageTag: dc1ad16b-00bf-4900-94a0-944484dcde2f
+		sourceColumn: effect
+
+	column log_effect
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 066c204a-9d75-4414-9dff-8e40c4bcc4da
+		summarizeBy: average
+		sourceColumn: log_effect
+
+	column std_error
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 153dfe8d-2e6b-4e2c-af72-599146c1c5a3
+		summarizeBy: average
+		sourceColumn: std_error
+
+	column uplift_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 7eb9ed7e-562c-4a2a-a256-c9f202c759f8
+		summarizeBy: average
+		sourceColumn: uplift_pct
+
+	column low_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 0664a810-bd3d-4e3e-b340-dfbd25b07b87
+		summarizeBy: average
+		sourceColumn: low_pct
+
+	column high_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 20e0c5b9-a44e-4d7f-bc1b-ee77b3a0c468
+		summarizeBy: average
+		sourceColumn: high_pct
+
+	column shelf_weeks
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 7d3abb3f-59ae-4d80-9f6a-85f7eb5f5078
+		sourceColumn: shelf_weeks
+
+	column shelves
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 0f497f1e-8754-41aa-bbad-343e054ddf9f
+		sourceColumn: shelves
+
+	column weeks_with_effect
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 280cdbb6-fab3-487d-811c-b6b6571c54f9
+		sourceColumn: weeks_with_effect
+
+	column net_extra_units_share_of_group_units_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 9f5c6424-c439-4b40-85c9-85e46ce0b8ce
+		summarizeBy: average
+		sourceColumn: net_extra_units_share_of_group_units_pct
+
+	column extra_units_in_effect_weeks
+		dataType: double
+		formatString: #,##0
+		lineageTag: 97a0a909-37e3-41e4-8e9e-64066f852762
+		sourceColumn: extra_units_in_effect_weeks
+
+	partition fact_promo_uplift = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_promo_uplift.csv"), {{"kind_of_group", type text}, {"group", type text}, {"effect", type text}, {"log_effect", type number}, {"std_error", type number}, {"uplift_pct", type number}, {"low_pct", type number}, {"high_pct", type number}, {"shelf_weeks", Int64.Type}, {"shelves", Int64.Type}, {"weeks_with_effect", Int64.Type}, {"net_extra_units_share_of_group_units_pct", type number}, {"extra_units_in_effect_weeks", type number}}, "en-US") in T
+

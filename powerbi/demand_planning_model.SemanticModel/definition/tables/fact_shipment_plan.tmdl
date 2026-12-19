@@ -1,0 +1,66 @@
+/// Planned shipment, expected stock and stockout chance by item and week. Simulated.
+table fact_shipment_plan
+	lineageTag: 6bc91f89-d65f-47b8-9438-6c53d9f1dbcc
+
+	column item_nbr
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dbd58654-3817-4419-8e5e-bed580020dff
+		summarizeBy: none
+		sourceColumn: item_nbr
+
+	column week
+		dataType: int64
+		formatString: 0
+		lineageTag: fe3da076-2b6f-4710-bff0-06b7520a7955
+		summarizeBy: none
+		sourceColumn: week
+
+	column week_start
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 5337a540-bc4e-4dc7-8cdb-1d8a4f571884
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column forecast
+		dataType: double
+		formatString: #,##0
+		lineageTag: 29a38c05-352e-411a-ab9f-32924a5d4859
+		sourceColumn: forecast
+
+	column planned_shipment_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 7db001a4-a3aa-459c-a9b7-1138fb760d82
+		sourceColumn: planned_shipment_units
+
+	column expected_stock_at_week_end
+		dataType: double
+		formatString: #,##0
+		lineageTag: a93d3406-13dc-4eec-80e4-9a22e1a19605
+		sourceColumn: expected_stock_at_week_end
+
+	column chance_of_stockout
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4818d0b4-f9ab-43f7-a232-50ff3ef2631c
+		summarizeBy: average
+		sourceColumn: chance_of_stockout
+
+	column expected_lost_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: a346c796-3d6c-4c94-91e9-689394149c02
+		sourceColumn: expected_lost_units
+
+	partition fact_shipment_plan = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_shipment_plan.csv"), {{"item_nbr", Int64.Type}, {"week", Int64.Type}, {"week_start", type date}, {"forecast", type number}, {"planned_shipment_units", type number}, {"expected_stock_at_week_end", type number}, {"chance_of_stockout", type number}, {"expected_lost_units", type number}}, "en-US") in T
+

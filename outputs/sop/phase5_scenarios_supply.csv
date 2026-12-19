@@ -1,0 +1,8 @@
+scenario,fill_rate_pct,lost_units_pct_of_demand,safety_stock_units,units_ordered_12_weeks,orders_vs_run_rate_pct,peak_week_orders_vs_run_rate_pct
+Base case,92.404,7.596,6272485.437,65482765.349,-6.809,5.999
+"Demand 20% higher, not noticed",86.45,13.55,6272485.437,72616699.826,3.343,15.696
+"Demand 20% higher, noticed after 2 weeks",90.838,9.162,6272485.437,80480325.225,14.534,78.346
+"Lead times 1 week longer, not planned for",80.704,19.296,6272485.437,58474308.912,-16.783,-2.872
+"Lead times 2 weeks longer, not planned for",68.262,31.738,6272485.437,50837314.509,-27.652,-2.872
+"Lead times 1 week longer, planned for",92.438,7.562,9216621.593,74800667.51,6.451,136.361
+"Lead times 2 weeks longer, planned for",87.994,12.006,12073243.097,81123508.483,15.45,279.693

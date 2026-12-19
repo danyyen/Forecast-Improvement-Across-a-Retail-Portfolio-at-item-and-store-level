@@ -1,0 +1,7 @@
+* text=auto
+*.tmdl text eol=crlf
+*.png binary
+*.jpg binary
+*.pptx binary
+*.parquet binary
+*.npz binary

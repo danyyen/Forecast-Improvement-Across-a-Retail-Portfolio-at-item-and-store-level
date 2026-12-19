@@ -1,0 +1,12 @@
+slice,method,group,name,scored_weeks,wape,accuracy,bias,seconds_per_1000_series,share_of_slice_weeks_with_a_forecast
+"300 shelves, last two test dates",ma13_calendar,Simple rule,13 week average with calendar adjustment,7158,0.3511385917663574,0.6488614082336426,0.007076005917042494,,1.0
+"300 shelves, last two test dates",lgbm_promotion,Machine learning,"Machine learning, with promotion plan",7158,0.3123365640640259,0.6876634359359741,-0.026325935497879982,,1.0
+"300 shelves, last two test dates",ses,Statistical,Simple exponential smoothing,7158,0.3544856011867523,0.6455143988132477,-0.0005745562957599759,0.3884398937225342,1.0
+"300 shelves, last two test dates",croston,Statistical,Croston,7158,0.3499678671360016,0.6500321328639984,0.005536170676350594,0.17333904902140299,1.0
+"300 shelves, last two test dates",tsb,Statistical,TSB,7158,0.33821192383766174,0.6617880761623383,-0.00525700394064188,0.15506426493326822,1.0
+"300 shelves, last two test dates",theta,Statistical,Theta,7158,0.3625010848045349,0.6374989151954651,-0.0018468523630872369,36.68180306752523,1.0
+"300 shelves, last two test dates",ets,Statistical,Exponential smoothing with trend (ETS),7158,0.3946867883205414,0.6053132116794586,0.024275479838252068,10.91530998547872,1.0
+"300 shelves, last two test dates",arima,"Statistical, slow",ARIMA,7158,0.3497600555419922,0.6502399444580078,0.0230264812707901,429.73620732625324,1.0
+Weeks where Holt Winters could run,holt_winters,"Statistical, slow",Seasonal Holt Winters,3585,0.48731496930122375,0.5126850306987762,0.028692973777651787,38.48957220713298,0.5008382229673093
+Weeks where Holt Winters could run,ma13_calendar,Simple rule,13 week average with calendar adjustment,3585,0.3409239947795868,0.6590760052204132,-0.0036925312597304583,,1.0
+Weeks where Holt Winters could run,lgbm_promotion,Machine learning,"Machine learning, with promotion plan",3585,0.3049551248550415,0.6950448751449585,-0.031474340707063675,,1.0

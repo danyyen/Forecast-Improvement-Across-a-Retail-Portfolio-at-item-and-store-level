@@ -1,0 +1,65 @@
+/// Plan, orders and recent run rate by category and week.
+table fact_supply_by_family_week
+	lineageTag: 18c67b8d-8201-4ded-8b74-94af72aa3b36
+
+	column family
+		dataType: string
+		isHidden
+		lineageTag: ad92238f-9109-46ea-9464-c0b7aeaf57ae
+		sourceColumn: family
+
+	column week
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ce2892c-24a0-4aea-88a6-6e25582531d0
+		summarizeBy: none
+		sourceColumn: week
+
+	column forecast_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 7adcc2ea-320d-4e15-8150-b507afd41320
+		sourceColumn: forecast_units
+
+	column orders_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 5c480efd-f1d3-40a8-83f3-92360d4e1007
+		sourceColumn: orders_units
+
+	column run_rate_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 2af0c0fc-402b-478e-919a-3c0f64103fd7
+		sourceColumn: run_rate_units
+
+	column forecast_vs_run_rate_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 8272bdad-f0fb-403a-bf16-aa46d83b6d2e
+		summarizeBy: average
+		sourceColumn: forecast_vs_run_rate_pct
+
+	column orders_vs_run_rate_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 67f6fb8f-b07a-4787-a763-5d226c9ccb64
+		summarizeBy: average
+		sourceColumn: orders_vs_run_rate_pct
+
+	column week_start
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 2fccd9cd-3d9a-4155-ad52-7e71ab694267
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_supply_by_family_week = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_supply_by_family_week.csv"), {{"family", type text}, {"week", Int64.Type}, {"forecast_units", type number}, {"orders_units", type number}, {"run_rate_units", type number}, {"forecast_vs_run_rate_pct", type number}, {"orders_vs_run_rate_pct", type number}, {"week_start", type date}}, "en-US") in T
+

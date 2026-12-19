@@ -1,0 +1,69 @@
+/// Stock, fill rate and orders when orders come in whole lots. Simulated.
+table fact_order_lots
+	lineageTag: f5421ff2-6155-466d-8a6f-30036434a0da
+
+	column lot_weeks_of_forecast
+		dataType: double
+		formatString: 0
+		lineageTag: 7362f435-02d8-466c-8ea9-d27b1bd7fa04
+		summarizeBy: none
+		sourceColumn: lot_weeks_of_forecast
+
+	column fill_rate_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 1e1ac8f8-aab9-4c58-8dcf-d6f15bd04216
+		summarizeBy: average
+		sourceColumn: fill_rate_pct
+
+	column lost_units_pct_of_demand
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 4b05abcf-774f-45c4-931b-97effa3d6c19
+		summarizeBy: average
+		sourceColumn: lost_units_pct_of_demand
+
+	column average_stock_weeks_of_cover
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 378af524-f691-47c1-a1ec-98e53cba349f
+		summarizeBy: average
+		sourceColumn: average_stock_weeks_of_cover
+
+	column safety_stock_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: ba5d14f1-3519-4c86-a404-28ca8f82cece
+		sourceColumn: safety_stock_units
+
+	column units_ordered_12_weeks
+		dataType: double
+		formatString: #,##0
+		lineageTag: d2615502-c1e8-4d1d-ba69-77a1c1d26293
+		sourceColumn: units_ordered_12_weeks
+
+	column orders_per_item_12_weeks
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 666ff5cb-3c5b-4fe6-b94f-552459dda0d8
+		summarizeBy: average
+		sourceColumn: orders_per_item_12_weeks
+
+	column average_order_weeks_of_forecast
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: faa12ce5-f108-4d9f-8798-6ee6994edf80
+		summarizeBy: average
+		sourceColumn: average_order_weeks_of_forecast
+
+	column peak_week_orders_vs_run_rate_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 51a5357e-0a56-4910-8779-bde65bce6623
+		summarizeBy: average
+		sourceColumn: peak_week_orders_vs_run_rate_pct
+
+	partition fact_order_lots = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_order_lots.csv"), {{"lot_weeks_of_forecast", type number}, {"fill_rate_pct", type number}, {"lost_units_pct_of_demand", type number}, {"average_stock_weeks_of_cover", type number}, {"safety_stock_units", type number}, {"units_ordered_12_weeks", type number}, {"orders_per_item_12_weeks", type number}, {"average_order_weeks_of_forecast", type number}, {"peak_week_orders_vs_run_rate_pct", type number}}, "en-US") in T
+

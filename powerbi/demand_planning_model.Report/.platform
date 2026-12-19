@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "demand_planning_model"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0bd2eb5f-b09e-4229-8277-cc672709aee8"
+  }
+}

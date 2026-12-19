@@ -1,0 +1,10 @@
+list,items,overlap_with_queue,share_of_expected_lost_units_pct
+Planner queue (top 100),100,100,11.8
+Stockout list (top 50),50,20,15.38
+Queue plus stockout list (top 50),130,20,20.99
+Stockout list (top 100),100,29,22.51
+Queue plus stockout list (top 100),171,29,26.82
+Stockout list (top 150),150,38,28.11
+Queue plus stockout list (top 150),212,38,31.37
+Stockout list (top 200),200,46,32.79
+Queue plus stockout list (top 200),254,46,35.3

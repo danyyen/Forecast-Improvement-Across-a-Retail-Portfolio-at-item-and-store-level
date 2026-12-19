@@ -1,0 +1,19 @@
+ask,option,fill_rate_pct,lost_units_pct_of_demand,lost_share_change_points,units_recovered_vs_reference,safety_stock_units,safety_stock_change_units,extra_orders_12_weeks,extra_orders_first_4_weeks
+Service target,90% for every item,89.786,10.214,2.618,-1798478.11,3990525.604,-2281959.833,-4117820.561,-2407476.653
+Service target,95% for every item,92.404,7.596,0.0,0.0,6272485.437,0.0,0.0,0.0
+Service target,97% for every item,94.066,5.934,-1.663,1142281.543,8336120.906,2063635.469,3290953.576,2135146.131
+Service target,98% for every item,95.193,4.807,-2.79,1916521.258,10176934.023,3904448.586,6022514.07,4039011.401
+Service target,99% for every item,96.563,3.437,-4.16,2857815.313,13288758.774,7016273.337,10352447.968,7247169.473
+Service target,99.5% for every item,97.578,2.422,-5.175,3555032.59,17192332.696,10919847.259,15328110.796,11223980.004
+Supplier delivery,Late deliveries as simulated,92.404,7.596,0.0,0.0,6272485.437,0.0,0.0,0.0
+Supplier delivery,Late deliveries halved,94.044,5.956,-1.641,1127208.367,6272485.437,0.0,984128.901,122686.294
+Supplier delivery,No late deliveries,95.895,4.105,-3.491,2398556.507,6272485.437,0.0,2087452.354,247084.846
+Reaction speed,"Demand 20% higher, noticed after 1 week",91.352,8.648,-4.902,4041341.224,6272485.437,0.0,8291743.042,4320458.266
+Reaction speed,"Demand 20% higher, noticed after 2 weeks",90.838,9.162,-4.388,3617368.703,6272485.437,0.0,7863625.399,4208874.999
+Reaction speed,"Demand 20% higher, noticed after 4 weeks",89.805,10.195,-3.355,2765840.858,6272485.437,0.0,7012010.64,0.0
+Reaction speed,"Demand 20% higher, noticed after 8 weeks",87.603,12.397,-1.153,950819.847,6272485.437,0.0,5149031.254,0.0
+Reaction speed,"Demand 20% higher, not noticed",86.45,13.55,0.0,0.0,6272485.437,0.0,0.0,0.0
+Lead time change,"Lead times 1 week longer, not planned for",80.704,19.296,11.7,,6272485.437,0.0,-7008456.437,-1358920.829
+Lead time change,"Lead times 2 weeks longer, not planned for",68.262,31.738,24.142,,6272485.437,0.0,-14645450.84,-1985340.897
+Lead time change,"Lead times 1 week longer, planned for",92.438,7.562,-0.034,,9216621.593,2944136.156,9317902.161,7603889.799
+Lead time change,"Lead times 2 weeks longer, planned for",87.994,12.006,4.41,,12073243.097,5800757.66,15640743.134,15435252.55

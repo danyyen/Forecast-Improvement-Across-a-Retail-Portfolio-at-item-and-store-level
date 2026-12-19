@@ -1,0 +1,51 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-CA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+annotation PBI_QueryOrder = ["dim_item","dim_family","dim_week","fact_asks","fact_break_even","fact_calendar_lock","fact_forecast","fact_forecast_accuracy_by_horizon","fact_forecast_scores_ranges","fact_forecast_scores_scaled","fact_forecast_value_added","fact_history_family_week","fact_item_accuracy","fact_list_coverage","fact_option_orders_by_week","fact_option_runs","fact_order_lots","fact_planner_queue","fact_promo_split_weekly","fact_promo_uplift","fact_scenarios","fact_scenarios_by_week","fact_sensitivity","fact_service_curve","fact_shipment_plan","fact_sim_assumptions","fact_stockout_risk","fact_supply_by_family_week","fact_supply_by_week","DataFolder","fnReadCsv","_Measures","fact_item_horizon_accuracy","fact_backtest_by_cycle"]
+
+ref table dim_item
+ref table dim_family
+ref table dim_week
+ref table fact_asks
+ref table fact_break_even
+ref table fact_calendar_lock
+ref table fact_forecast
+ref table fact_forecast_accuracy_by_horizon
+ref table fact_forecast_scores_ranges
+ref table fact_forecast_scores_scaled
+ref table fact_forecast_value_added
+ref table fact_history_family_week
+ref table fact_item_accuracy
+ref table fact_list_coverage
+ref table fact_option_orders_by_week
+ref table fact_option_runs
+ref table fact_order_lots
+ref table fact_planner_queue
+ref table fact_promo_split_weekly
+ref table fact_promo_uplift
+ref table fact_scenarios
+ref table fact_scenarios_by_week
+ref table fact_sensitivity
+ref table fact_service_curve
+ref table fact_shipment_plan
+ref table fact_sim_assumptions
+ref table fact_stockout_risk
+ref table fact_supply_by_family_week
+ref table fact_supply_by_week
+ref table dim_date
+ref table _Measures
+ref table fact_item_horizon_accuracy
+ref table fact_backtest_by_cycle
+
+ref cultureInfo en-US
+

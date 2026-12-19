@@ -1,0 +1,5 @@
+level,method,share_inside_range,range_width_pct_of_units,interval_score_pct_of_units,quantile_loss_10th_pct_of_units,quantile_loss_90th_pct_of_units,quantile_loss_average_pct_of_units
+One item in one store,Benchmark: 13 week average with calendar,0.8128,148.2745,205.9749,7.0809,13.5166,10.2987
+One item in one store,Champion: machine learning,0.8218,136.6649,195.412,7.4477,12.0935,9.7706
+"One item, stores added up",Benchmark: 13 week average with calendar,0.8221,83.5452,134.2518,5.2424,8.1827,6.7126
+"One item, stores added up",Champion: machine learning,0.8246,67.9501,115.2621,4.455,7.0712,5.7631

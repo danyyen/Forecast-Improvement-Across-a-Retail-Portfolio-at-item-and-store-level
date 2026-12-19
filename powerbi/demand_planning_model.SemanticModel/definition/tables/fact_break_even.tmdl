@@ -1,0 +1,53 @@
+/// Ratio of extra stock to sales won back for each option. Simulated.
+table fact_break_even
+	lineageTag: 83ca3b83-e458-461c-b52d-ec2a61c915b5
+
+	column ask
+		dataType: string
+		lineageTag: b52d2bfc-fbc3-4d47-8c66-1c7f5f66b0d2
+		sourceColumn: ask
+
+	column option
+		dataType: string
+		lineageTag: 49b87072-b940-4d69-a234-a960960900a8
+		sourceColumn: option
+
+	column comparison
+		dataType: string
+		lineageTag: 14d0eb4d-443b-492f-aa62-17409c4193ef
+		sourceColumn: comparison
+
+	column extra_safety_stock_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 22c3023b-82d5-4431-81cf-0c87d746bd29
+		sourceColumn: extra_safety_stock_units
+
+	column extra_orders_12_weeks
+		dataType: double
+		formatString: #,##0
+		lineageTag: ddff2238-04c1-4b2c-832c-a50ccaabf577
+		sourceColumn: extra_orders_12_weeks
+
+	column sales_won_back_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 256d3eb0-f812-4cbf-b16f-f4d99566e73c
+		sourceColumn: sales_won_back_units
+
+	column units_per_unit_won_back
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: aa584b40-435b-491a-978d-b8c99dfab8df
+		summarizeBy: average
+		sourceColumn: units_per_unit_won_back
+
+	column reads_as
+		dataType: string
+		lineageTag: 5ec5da26-e304-402a-b0a9-aead6b3d5658
+		sourceColumn: reads_as
+
+	partition fact_break_even = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_break_even.csv"), {{"ask", type text}, {"option", type text}, {"comparison", type text}, {"extra_safety_stock_units", type number}, {"extra_orders_12_weeks", type number}, {"sales_won_back_units", type number}, {"units_per_unit_won_back", type number}, {"reads_as", type text}}, "en-US") in T
+

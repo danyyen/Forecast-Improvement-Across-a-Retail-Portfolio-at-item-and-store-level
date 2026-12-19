@@ -1,0 +1,23 @@
+/// Every simulated input, with what it means. Show as a note on pages 3 to 5.
+table fact_sim_assumptions
+	lineageTag: d679af78-ab17-41c7-9664-808c016df1df
+
+	column assumption
+		dataType: string
+		lineageTag: 14a7370b-7f72-464e-95db-dcfdeeb35763
+		sourceColumn: assumption
+
+	column value
+		dataType: string
+		lineageTag: 93274f2b-c325-4b75-9490-856a57b911d9
+		sourceColumn: value
+
+	column meaning
+		dataType: string
+		lineageTag: 55ea27db-f686-4ae7-9218-f5eb73268311
+		sourceColumn: meaning
+
+	partition fact_sim_assumptions = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_sim_assumptions.csv"), {{"assumption", type text}, {"value", type text}, {"meaning", type text}}, "en-US") in T
+

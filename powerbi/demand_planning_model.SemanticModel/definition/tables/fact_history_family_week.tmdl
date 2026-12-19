@@ -1,0 +1,32 @@
+/// Units sold by category and week, all stores. Actual sales history.
+table fact_history_family_week
+	lineageTag: 236ccaaa-90a8-49f4-aa99-280981de2721
+
+	column week_start
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 577aafab-0e1e-44cc-9d1c-95ac8f65bce8
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column family
+		dataType: string
+		isHidden
+		lineageTag: 5146429b-dd28-429b-b4fa-fe95ba2137e4
+		sourceColumn: family
+
+	column units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 047f4de0-300c-43b2-abf1-a1f2a60f24d4
+		sourceColumn: units
+
+	partition fact_history_family_week = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_history_family_week.csv"), {{"week_start", type date}, {"family", type text}, {"units", type number}}, "en-US") in T
+

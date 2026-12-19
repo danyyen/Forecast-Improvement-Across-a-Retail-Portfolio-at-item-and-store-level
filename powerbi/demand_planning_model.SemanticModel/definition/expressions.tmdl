@@ -1,0 +1,12 @@
+/// Folder that holds the exported CSV tables. Change this one value if the project moves, then Refresh.
+expression DataFolder = "C:\Users\ND\Desktop\Project No Retreat No Surrender\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a9c89cf0-3d78-4ee6-af7f-898d147d0004
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+/// Reads one CSV file from the DataFolder parameter and promotes the first row to headers.
+expression fnReadCsv = (fileName as text) as table => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & fileName), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true])
+	lineageTag: 7b390734-aca6-45ec-9f09-e511077c28af
+

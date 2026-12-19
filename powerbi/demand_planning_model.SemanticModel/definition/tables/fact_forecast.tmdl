@@ -1,0 +1,53 @@
+/// Forecast with low and high planning range, by item and forecast week (12 weeks).
+table fact_forecast
+	lineageTag: 62123220-8114-482f-a1fd-367c89e74a06
+
+	column item_nbr
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e5dbb76a-1295-4893-af20-d18f2e85ebfe
+		summarizeBy: none
+		sourceColumn: item_nbr
+
+	column week_start
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: ff3a6fc9-c74e-433b-ace9-7167cfef2975
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column horizon
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cc36b89-3f07-4a3d-be07-7107e8f00e1c
+		summarizeBy: none
+		sourceColumn: horizon
+
+	column forecast
+		dataType: double
+		formatString: #,##0
+		lineageTag: b930e5e3-b955-47af-923a-eacaada067fa
+		sourceColumn: forecast
+
+	column low
+		dataType: double
+		formatString: #,##0
+		lineageTag: 1afa7b9a-18aa-466f-a617-66d64ec06629
+		sourceColumn: low
+
+	column high
+		dataType: double
+		formatString: #,##0
+		lineageTag: e65d6cee-a06d-490a-9f06-6bcbc66cd18a
+		sourceColumn: high
+
+	partition fact_forecast = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_forecast.csv"), {{"item_nbr", Int64.Type}, {"week_start", type date}, {"horizon", Int64.Type}, {"forecast", type number}, {"low", type number}, {"high", type number}}, "en-US") in T
+

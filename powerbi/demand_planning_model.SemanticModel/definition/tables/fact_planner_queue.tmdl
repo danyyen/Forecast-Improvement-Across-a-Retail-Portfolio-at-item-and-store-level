@@ -1,0 +1,97 @@
+/// The 100 items a planner should review, with the main reason and units at stake.
+table fact_planner_queue
+	lineageTag: c2e5ea66-39e1-425c-8534-f8c47e4f4e76
+
+	column rank
+		dataType: int64
+		formatString: 0
+		lineageTag: a6841316-dc0a-4bf0-8a7e-40676e99b46d
+		summarizeBy: none
+		sourceColumn: rank
+
+	column item_nbr
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0f6970d1-65d9-4612-a4e8-c6081d8eb72f
+		summarizeBy: none
+		sourceColumn: item_nbr
+
+	column units_at_stake
+		dataType: double
+		formatString: #,##0
+		lineageTag: f9818db0-ffc3-4522-9fee-115b54d23371
+		sourceColumn: units_at_stake
+
+	column main_reason
+		dataType: string
+		lineageTag: b90a5b06-77c8-492c-9b0c-9faae3a759a4
+		sourceColumn: main_reason
+
+	column reasons
+		dataType: string
+		lineageTag: 4c78159a-c70e-4bd4-bc11-3bcab7d64921
+		sourceColumn: reasons
+
+	column forecast_2wk
+		dataType: double
+		formatString: #,##0
+		lineageTag: 3bab7b0e-b094-45ac-bb0a-9384c8168625
+		sourceColumn: forecast_2wk
+
+	column promotion_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 1138960f-8d6a-49e5-8daa-19252cb5ccf2
+		sourceColumn: promotion_units
+
+	column heavy_store_weeks
+		dataType: double
+		formatString: #,##0
+		lineageTag: 9f3fb888-7fd7-4e14-8504-2785124efdec
+		sourceColumn: heavy_store_weeks
+
+	column light_store_weeks
+		dataType: double
+		formatString: #,##0
+		lineageTag: 326a821a-27c6-4218-971f-b6e87e8fca09
+		sourceColumn: light_store_weeks
+
+	column check_gap_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: b5670a83-12fa-46e7-aeb3-f86ed66d3880
+		sourceColumn: check_gap_units
+
+	column lean
+		dataType: string
+		lineageTag: 44b003e7-c128-4d1c-98e9-86ed54198b67
+		sourceColumn: lean
+
+	column lean_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 7210ab01-dbd6-4fa1-a92e-640418523fbc
+		sourceColumn: lean_units
+
+	column low_2wk
+		dataType: double
+		formatString: #,##0
+		lineageTag: f4047cd5-3f76-4494-9a4b-f600041d114d
+		sourceColumn: low_2wk
+
+	column high_2wk
+		dataType: double
+		formatString: #,##0
+		lineageTag: b23da091-6a58-46ac-aa70-c5bb12b92bd9
+		sourceColumn: high_2wk
+
+	column lift_note
+		dataType: string
+		lineageTag: 757fca2c-0842-48d4-a3ae-517e1d02b081
+		sourceColumn: lift_note
+
+	partition fact_planner_queue = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_planner_queue.csv"), {{"rank", Int64.Type}, {"item_nbr", Int64.Type}, {"units_at_stake", type number}, {"main_reason", type text}, {"reasons", type text}, {"forecast_2wk", type number}, {"promotion_units", type number}, {"heavy_store_weeks", type number}, {"light_store_weeks", type number}, {"check_gap_units", type number}, {"lean", type text}, {"lean_units", type number}, {"low_2wk", type number}, {"high_2wk", type number}, {"lift_note", type text}}, "en-US") in T
+

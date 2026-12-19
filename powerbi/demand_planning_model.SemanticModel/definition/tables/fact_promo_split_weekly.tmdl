@@ -1,0 +1,81 @@
+/// Baseline and promotion effect for forecast weeks 1 and 2.
+table fact_promo_split_weekly
+	lineageTag: c3fba8ad-7ee7-4f7d-83e1-0fb4f5f7d811
+
+	column week_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a0c1ad26-f5a9-4eb6-bad5-b28abda9956d
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column series_split
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4292c645-532c-45fa-b628-07f0e0fae373
+		sourceColumn: series_split
+
+	column series_light
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 0e5be3be-b919-4415-a9b9-f06edd1217d0
+		sourceColumn: series_light
+
+	column series_heavy
+		dataType: int64
+		formatString: #,##0
+		lineageTag: f9d84a4b-2672-4271-8bcc-d401343875c9
+		sourceColumn: series_heavy
+
+	column forecast
+		dataType: double
+		formatString: #,##0
+		lineageTag: 948fc060-e8b2-4d70-a81b-8b07b02a82c2
+		sourceColumn: forecast
+
+	column baseline
+		dataType: double
+		formatString: #,##0
+		lineageTag: fe232ad5-98c0-4721-baa9-79e5b50d3331
+		sourceColumn: baseline
+
+	column promotion_effect
+		dataType: double
+		formatString: #,##0
+		lineageTag: 7235bfc6-fea1-448d-8c97-9339cb60a6c2
+		sourceColumn: promotion_effect
+
+	column series_with_negative_effect
+		dataType: int64
+		formatString: #,##0
+		lineageTag: b7fc1472-23ff-41dc-a3f5-0aa271fd3655
+		sourceColumn: series_with_negative_effect
+
+	column production_forecast_all_series
+		dataType: double
+		formatString: #,##0
+		lineageTag: 09075b8b-1a43-4807-af68-3d3bf51b9586
+		sourceColumn: production_forecast_all_series
+
+	column split_share_of_forecast_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 9807a995-fa75-464e-b4a7-d525a7ab4ce5
+		summarizeBy: average
+		sourceColumn: split_share_of_forecast_pct
+
+	column promotion_share_of_forecast_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 65e42923-832e-42b8-8c9a-5817c2d95b36
+		summarizeBy: average
+		sourceColumn: promotion_share_of_forecast_pct
+
+	partition fact_promo_split_weekly = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_promo_split_weekly.csv"), {{"week_start", type date}, {"series_split", Int64.Type}, {"series_light", Int64.Type}, {"series_heavy", Int64.Type}, {"forecast", type number}, {"baseline", type number}, {"promotion_effect", type number}, {"series_with_negative_effect", Int64.Type}, {"production_forecast_all_series", type number}, {"split_share_of_forecast_pct", type number}, {"promotion_share_of_forecast_pct", type number}}, "en-US") in T
+

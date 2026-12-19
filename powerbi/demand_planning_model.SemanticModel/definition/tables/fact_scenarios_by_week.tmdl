@@ -1,0 +1,57 @@
+/// Each scenario by week. Simulated.
+table fact_scenarios_by_week
+	lineageTag: 63314560-6989-4163-9358-232641d0800b
+
+	column scenario
+		dataType: string
+		lineageTag: fc19d907-86a9-4418-a812-24a23c90d79d
+		sourceColumn: scenario
+
+	column week
+		dataType: int64
+		formatString: 0
+		lineageTag: b5705e43-34d9-4109-9c63-34155ffbf5d1
+		summarizeBy: none
+		sourceColumn: week
+
+	column week_start
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: f94da5de-304f-40f3-b9d4-a17f5d079568
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_of_items_short_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: d936702f-4d11-4156-9a64-b5c5d43da81a
+		summarizeBy: average
+		sourceColumn: share_of_items_short_pct
+
+	column lost_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 0f29d6a7-d27c-4bdc-9be9-944e2ac2e721
+		sourceColumn: lost_units
+
+	column demand_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 3c5f2a20-318a-452c-9b32-94fcd2965247
+		sourceColumn: demand_units
+
+	column orders_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 8a9560f9-006e-4448-8153-e345a8f7fe42
+		sourceColumn: orders_units
+
+	partition fact_scenarios_by_week = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_scenarios_by_week.csv"), {{"scenario", type text}, {"week", Int64.Type}, {"week_start", type date}, {"share_of_items_short_pct", type number}, {"lost_units", type number}, {"demand_units", type number}, {"orders_units", type number}}, "en-US") in T
+

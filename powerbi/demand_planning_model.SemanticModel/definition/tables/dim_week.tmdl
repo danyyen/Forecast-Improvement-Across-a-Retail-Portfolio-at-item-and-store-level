@@ -1,0 +1,50 @@
+/// One Monday to Sunday week: 114 history weeks and the 12 forecast weeks. period_type says History or Forecast. Use as the week axis.
+table dim_week
+	lineageTag: fb911e70-67d6-4927-9237-4916333a6638
+
+	column week_start
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: a3f9dcae-f197-491a-b579-82c0914a36f9
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_type
+		dataType: string
+		lineageTag: b6da73d0-6355-46e6-bece-32ba472e064a
+		sourceColumn: period
+
+	column forecast_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 09cf1cf1-d0d6-42f4-aab4-7bac5427e228
+		summarizeBy: none
+		sourceColumn: forecast_week
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 09710079-e514-43b4-91f8-5faad4237e69
+		summarizeBy: none
+		sourceColumn: year
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 15a08d69-94ca-4746-8087-6883aa26a51f
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column month
+		dataType: string
+		lineageTag: 54a4ddae-d3fb-4dfe-b6f1-3460ae39058c
+		sourceColumn: month
+
+	partition dim_week = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("dim_week.csv"), {{"week_start", type date}, {"period", type text}, {"forecast_week", Int64.Type}, {"year", Int64.Type}, {"month_number", Int64.Type}, {"month", type text}}, "en-US") in T
+

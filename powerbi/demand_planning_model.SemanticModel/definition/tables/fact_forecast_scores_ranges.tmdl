@@ -1,0 +1,60 @@
+/// Width and scores of the planning range for the champion and the benchmark.
+table fact_forecast_scores_ranges
+	lineageTag: f826b23f-48c5-4c79-8cce-db97cab8d438
+
+	column level
+		dataType: string
+		lineageTag: a6a139d4-005d-42c4-8835-837b899cdc4b
+		sourceColumn: level
+
+	column method
+		dataType: string
+		lineageTag: cb08d610-3485-4ac4-b5e0-3ea1707d959d
+		sourceColumn: method
+
+	column share_inside_range
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c6e1d088-af3c-4a64-970d-26fd3d2ad310
+		summarizeBy: average
+		sourceColumn: share_inside_range
+
+	column range_width_pct_of_units
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 45532468-34ba-4f1e-bfba-6d3aa3bffa79
+		summarizeBy: average
+		sourceColumn: range_width_pct_of_units
+
+	column interval_score_pct_of_units
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: cd57b69d-3ae6-4166-a86a-47b53bc3dc75
+		summarizeBy: average
+		sourceColumn: interval_score_pct_of_units
+
+	column quantile_loss_10th_pct_of_units
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: dd5e02f4-2f57-4601-885e-7f53de13a512
+		summarizeBy: average
+		sourceColumn: quantile_loss_10th_pct_of_units
+
+	column quantile_loss_90th_pct_of_units
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 1ca3b600-733b-460f-bc37-b1e6ad27d43f
+		summarizeBy: average
+		sourceColumn: quantile_loss_90th_pct_of_units
+
+	column quantile_loss_average_pct_of_units
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 274820f6-65ce-4db2-a29c-2c4852704c13
+		summarizeBy: average
+		sourceColumn: quantile_loss_average_pct_of_units
+
+	partition fact_forecast_scores_ranges = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_forecast_scores_ranges.csv"), {{"level", type text}, {"method", type text}, {"share_inside_range", type number}, {"range_width_pct_of_units", type number}, {"interval_score_pct_of_units", type number}, {"quantile_loss_10th_pct_of_units", type number}, {"quantile_loss_90th_pct_of_units", type number}, {"quantile_loss_average_pct_of_units", type number}}, "en-US") in T
+

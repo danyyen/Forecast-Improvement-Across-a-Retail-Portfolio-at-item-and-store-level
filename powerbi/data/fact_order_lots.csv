@@ -1,0 +1,6 @@
+lot_weeks_of_forecast,fill_rate_pct,lost_units_pct_of_demand,average_stock_weeks_of_cover,safety_stock_units,units_ordered_12_weeks,orders_per_item_12_weeks,average_order_weeks_of_forecast,peak_week_orders_vs_run_rate_pct
+0.0,92.404,7.596,1.095,6272485.437,65482765.349,11.75,0.989,5.999
+0.5,93.837,6.163,1.27,6272485.437,67753701.064,11.49,1.047,12.281
+1.0,94.607,5.393,1.45,6272485.437,69660147.159,10.518,1.176,36.933
+2.0,95.324,4.676,1.86,6272485.437,72954594.25,6.323,2.048,96.987
+4.0,96.22,3.78,2.703,6272485.437,78793251.241,3.47,4.031,264.471

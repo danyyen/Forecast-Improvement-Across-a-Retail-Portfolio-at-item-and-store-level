@@ -1,0 +1,46 @@
+/// Backtest by forecast date: what sold in the 12 weeks after each past forecast date against what was forecast, for each item. Use the Backtest measures.
+table fact_backtest_by_cycle
+	lineageTag: 21f18405-bbdf-45ce-b852-a9458f66ffb9
+
+	column item_nbr
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: acac24ea-01a2-448d-86fd-6b0a1a17e8aa
+		summarizeBy: none
+		sourceColumn: item_nbr
+
+	column forecast_date
+		dataType: dateTime
+		formatString: d mmm yy
+		lineageTag: 3e09d93a-885c-4208-a34b-2a33a7b03627
+		summarizeBy: none
+		sourceColumn: forecast_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column actual_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: a4c9e308-a53c-4f60-8a5d-8d535e42d47b
+		summarizeBy: sum
+		sourceColumn: actual_units
+
+	column forecast_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: a17ad0dd-7759-4757-850e-cd5501ce97e5
+		summarizeBy: sum
+		sourceColumn: forecast_units
+
+	column abs_error_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 8439f463-6008-44bd-82ef-0f1cc2b4c935
+		summarizeBy: sum
+		sourceColumn: abs_error_units
+
+	partition fact_backtest_by_cycle = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_backtest_by_cycle.csv"), {{"item_nbr", Int64.Type}, {"forecast_date", type date}, {"actual_units", type number}, {"forecast_units", type number}, {"abs_error_units", type number}}, "en-US") in T
+

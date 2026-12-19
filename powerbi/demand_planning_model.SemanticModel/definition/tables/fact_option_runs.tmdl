@@ -1,0 +1,85 @@
+/// Full result of each option run. Simulated.
+table fact_option_runs
+	lineageTag: f10cb521-8940-457d-ba84-82fed2192f83
+
+	column ask
+		dataType: string
+		lineageTag: 8b27a6d5-d040-4230-84b9-9f565e152ac6
+		sourceColumn: ask
+
+	column option
+		dataType: string
+		lineageTag: b16965c0-8e16-4f8e-b588-cd329640e85d
+		sourceColumn: option
+
+	column fill_rate_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: b0b7846f-dd18-4b47-95cb-6c604343c047
+		summarizeBy: average
+		sourceColumn: fill_rate_pct
+
+	column lost_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: f6f5e34a-36d9-4a8c-9ec4-71a3c895ab97
+		sourceColumn: lost_units
+
+	column lost_units_pct_of_demand
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 0484cf79-8a64-4e96-b90d-c949c0c7dfab
+		summarizeBy: average
+		sourceColumn: lost_units_pct_of_demand
+
+	column safety_stock_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: cc0ce71b-c263-4ab2-b7a4-aa048cdcc238
+		sourceColumn: safety_stock_units
+
+	column average_stock_weeks_of_cover
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: ad122575-e2b8-4f9a-93b6-c14fe530a88f
+		summarizeBy: average
+		sourceColumn: average_stock_weeks_of_cover
+
+	column units_ordered_12_weeks
+		dataType: double
+		formatString: #,##0
+		lineageTag: 2770b1b8-a624-4fc0-8ed9-0a0575e77d6e
+		sourceColumn: units_ordered_12_weeks
+
+	column orders_vs_run_rate_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 55e944f6-6188-4e33-9625-7b2cd5878370
+		summarizeBy: average
+		sourceColumn: orders_vs_run_rate_pct
+
+	column first_4_weeks_orders_vs_run_rate_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 026ebbe9-1522-4b8a-b288-8b54575d6d73
+		summarizeBy: average
+		sourceColumn: first_4_weeks_orders_vs_run_rate_pct
+
+	column peak_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b5c185c-ffd6-4bcc-a566-27bc8ea08738
+		summarizeBy: none
+		sourceColumn: peak_week
+
+	column peak_week_orders_vs_run_rate_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 35f70545-81e7-41c4-aecf-bba63ebf47bf
+		summarizeBy: average
+		sourceColumn: peak_week_orders_vs_run_rate_pct
+
+	partition fact_option_runs = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_option_runs.csv"), {{"ask", type text}, {"option", type text}, {"fill_rate_pct", type number}, {"lost_units", type number}, {"lost_units_pct_of_demand", type number}, {"safety_stock_units", type number}, {"average_stock_weeks_of_cover", type number}, {"units_ordered_12_weeks", type number}, {"orders_vs_run_rate_pct", type number}, {"first_4_weeks_orders_vs_run_rate_pct", type number}, {"peak_week", Int64.Type}, {"peak_week_orders_vs_run_rate_pct", type number}}, "en-US") in T
+

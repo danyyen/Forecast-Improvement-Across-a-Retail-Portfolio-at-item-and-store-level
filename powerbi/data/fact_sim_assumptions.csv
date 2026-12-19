@@ -1,0 +1,13 @@
+assumption,value,meaning
+"sim_lead_time_weeks, fresh",1,"Perishable items, delivered the following week"
+"sim_delay_probabilities, fresh","on time 90%, 1 week late 8%, 2 weeks late 2%","How often a delivery is late, which is supplier reliability"
+"sim_lead_time_weeks, ambient",2,Shelf stable food and household items
+"sim_delay_probabilities, ambient","on time 80%, 1 week late 15%, 2 weeks late 5%","How often a delivery is late, which is supplier reliability"
+"sim_lead_time_weeks, hardlines",4,"Non food ranges such as home, garden and clothing"
+"sim_delay_probabilities, hardlines","on time 70%, 1 week late 20%, 2 weeks late 10%","How often a delivery is late, which is supplier reliability"
+sim_start_cover_weeks,0.5 to 2.0,"Stock on hand at the forecast date, in weeks of the first week's forecast, drawn evenly"
+sim_pipeline_factor,0.9 to 1.1,"Each order already on the way is about a week of forecast, give or take 10%"
+review_weeks,1,Orders are reviewed every week
+service_targets,"A 95%, B 95%, C 95%",Chance of no stockout in a replenishment window. One target for every class
+promoted window,20% of stores in weeks 1 and 2,An item counts as promoted when at least this share of its stores run a promotion in the two known weeks
+simulation runs,500,Futures drawn for each item and scenario

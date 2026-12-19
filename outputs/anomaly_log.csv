@@ -1,0 +1,284 @@
+week_start,store_nbr,item_nbr,family,original_units,replaced_with,units_removed,promo_days,rule
+2016-04-18,20,841842,GROCERY I,45202.0,495.8499999999999,44706.15,0,above 500 units and 20x the normal busy week
+2016-04-18,45,559870,GROCERY I,22231.0,1077.5,21153.5,0,above 500 units and 20x the normal busy week
+2016-04-18,20,1464133,BEVERAGES,16046.0,19.39999999999999,16026.6,0,above 500 units and 20x the normal busy week
+2017-03-27,9,754103,GROCERY I,14530.0,165.0,14365.0,0,above 500 units and 20x the normal busy week
+2015-09-28,43,903285,POULTRY,12145.429,193.48109999999997,11951.9479,1,above 500 units and 20x the normal busy week
+2013-12-16,49,850389,FROZEN FOODS,12049.946,310.901,11739.045,0,above 500 units and 20x the normal busy week
+2016-04-18,45,105574,GROCERY I,11316.0,244.7499999999999,11071.25,3,above 500 units and 20x the normal busy week
+2017-05-01,31,222975,GROCERY I,10788.0,132.0,10656.0,6,above 500 units and 20x the normal busy week
+2016-05-09,20,161288,GROCERY I,10501.0,415.0,10086.0,6,above 500 units and 20x the normal busy week
+2015-12-21,10,1913258,CLEANING,9916.0,43.0,9873.0,0,above 500 units and 20x the normal busy week
+2017-02-27,11,1960892,PRODUCE,9873.0,126.0,9747.0,5,above 500 units and 20x the normal busy week
+2014-07-28,45,679442,BEVERAGES,9103.0,195.09999999999997,8907.9,0,above 500 units and 20x the normal busy week
+2015-08-10,44,1342008,GROCERY I,8044.0,133.84999999999997,7910.15,0,above 500 units and 20x the normal busy week
+2015-06-15,53,812769,"LIQUOR,WINE,BEER",7303.0,166.39999999999998,7136.6,0,above 500 units and 20x the normal busy week
+2016-04-18,45,929627,GROCERY I,7069.0,91.35,6977.65,0,above 500 units and 20x the normal busy week
+2013-02-04,45,161288,GROCERY I,7030.0,58.0,6972.0,0,above 500 units and 20x the normal busy week
+2015-08-03,13,757888,CLEANING,6921.0,171.99999999999983,6749.0,0,above 500 units and 20x the normal busy week
+2016-04-18,45,2011328,GROCERY I,6534.0,97.19999999999999,6436.8,0,above 500 units and 20x the normal busy week
+2016-04-18,20,305237,GROCERY I,6065.0,47.14999999999999,6017.85,0,above 500 units and 20x the normal busy week
+2014-12-15,26,841841,GROCERY I,5872.0,211.0,5661.0,0,above 500 units and 20x the normal busy week
+2014-12-15,26,749421,GROCERY I,5868.0,247.0,5621.0,0,above 500 units and 20x the normal busy week
+2016-04-18,18,158788,CLEANING,5538.0,35.0,5503.0,0,above 500 units and 20x the normal busy week
+2017-01-02,26,1463806,BEVERAGES,5625.0,131.0,5494.0,3,above 500 units and 20x the normal busy week
+2016-04-18,46,1463852,BEVERAGES,5590.0,146.2999999999999,5443.7,0,above 500 units and 20x the normal busy week
+2015-10-12,9,257848,BEVERAGES,5467.0,33.0,5434.0,0,above 500 units and 20x the normal busy week
+2014-12-15,26,627885,GROCERY I,5364.0,27.0,5337.0,0,above 500 units and 20x the normal busy week
+2015-10-19,44,1342008,GROCERY I,5089.0,133.84999999999997,4955.15,0,above 500 units and 20x the normal busy week
+2014-12-15,26,1102976,BEVERAGES,4957.0,23.0,4934.0,0,above 500 units and 20x the normal busy week
+2014-12-15,26,1078288,GROCERY I,4991.0,160.0,4831.0,0,above 500 units and 20x the normal busy week
+2014-12-15,26,413557,GROCERY I,4980.0,177.0,4803.0,0,above 500 units and 20x the normal busy week
+2014-12-15,26,1464093,BEVERAGES,4978.0,181.0,4797.0,0,above 500 units and 20x the normal busy week
+2017-07-03,40,214859,CLEANING,4750.0,96.0,4654.0,5,above 500 units and 20x the normal busy week
+2016-07-18,20,1976342,GROCERY I,4810.0,169.19999999999897,4640.800000000001,0,above 500 units and 20x the normal busy week
+2013-12-23,41,402299,BREAD/BAKERY,4250.0,60.0,4190.0,0,above 500 units and 20x the normal busy week
+2015-04-06,28,464339,GROCERY I,4228.0,58.94999999999993,4169.05,1,above 500 units and 20x the normal busy week
+2017-03-27,9,305237,GROCERY I,4042.0,95.64999999999995,3946.35,0,above 500 units and 20x the normal busy week
+2014-12-15,44,651523,GROCERY I,3945.0,128.79999999999995,3816.2,0,above 500 units and 20x the normal busy week
+2014-12-15,44,213788,GROCERY I,3890.0,133.0,3757.0,0,above 500 units and 20x the normal busy week
+2016-04-18,18,793346,PERSONAL CARE,3770.0,28.0,3742.0,0,above 500 units and 20x the normal busy week
+2015-10-12,9,257847,BEVERAGES,3817.0,76.39999999999995,3740.6,0,above 500 units and 20x the normal busy week
+2016-05-09,20,1463806,BEVERAGES,3879.0,149.0,3730.0,0,above 500 units and 20x the normal busy week
+2013-11-11,44,949511,GROCERY I,3566.0,122.0,3444.0,0,above 500 units and 20x the normal busy week
+2016-04-18,45,207857,GROCERY I,3471.0,85.1,3385.9,0,above 500 units and 20x the normal busy week
+2016-04-18,45,155600,GROCERY I,3352.0,59.0,3293.0,0,above 500 units and 20x the normal busy week
+2016-11-21,41,1980702,BEVERAGES,3215.0,19.0,3196.0,2,above 500 units and 20x the normal busy week
+2013-06-17,12,1037845,GROCERY I,3193.0,73.0,3120.0,0,above 500 units and 20x the normal busy week
+2016-12-05,24,1248391,GROCERY I,3205.0,103.0,3102.0,1,above 500 units and 20x the normal busy week
+2016-12-05,24,1993601,"LIQUOR,WINE,BEER",3207.0,154.0,3053.0,0,above 500 units and 20x the normal busy week
+2014-12-15,44,1018617,GROCERY I,3096.0,65.0,3031.0,0,above 500 units and 20x the normal busy week
+2014-12-15,44,1463783,BEVERAGES,3051.0,39.0,3012.0,0,above 500 units and 20x the normal busy week
+2014-12-15,44,1261376,GROCERY I,3135.0,124.60000000000002,3010.4,0,above 500 units and 20x the normal busy week
+2015-05-04,18,1239870,POULTRY,2997.0070000000005,144.965,2852.0420000000004,1,above 500 units and 20x the normal busy week
+2017-01-23,18,1980754,BEVERAGES,2913.0,85.0,2828.0,0,above 500 units and 20x the normal busy week
+2016-05-09,20,411557,GROCERY I,2862.0,73.0,2789.0,0,above 500 units and 20x the normal busy week
+2016-12-05,24,752167,GROCERY I,2782.0,13.0,2769.0,0,above 500 units and 20x the normal busy week
+2016-12-05,24,263583,GROCERY I,2775.0,9.0,2766.0,0,above 500 units and 20x the normal busy week
+2016-12-05,24,364865,GROCERY II,2868.0,107.14999999999998,2760.85,0,above 500 units and 20x the normal busy week
+2015-09-28,38,757888,CLEANING,2880.0,142.0,2738.0,1,above 500 units and 20x the normal busy week
+2014-12-08,35,1281253,GROCERY I,2741.0,20.0,2721.0,0,above 500 units and 20x the normal busy week
+2014-12-08,35,1165987,GROCERY I,2753.0,37.0,2716.0,0,above 500 units and 20x the normal busy week
+2014-12-08,35,872307,GROCERY I,2746.0,33.0,2713.0,1,above 500 units and 20x the normal busy week
+2014-12-08,35,215327,GROCERY I,2741.0,29.899999999999977,2711.1,0,above 500 units and 20x the normal busy week
+2014-12-08,35,223068,GROCERY I,2738.0,28.0,2710.0,0,above 500 units and 20x the normal busy week
+2014-12-08,35,155499,GROCERY I,2744.0,35.5,2708.5,0,above 500 units and 20x the normal busy week
+2014-12-08,35,1101724,BEVERAGES,2746.0,44.25,2701.75,0,above 500 units and 20x the normal busy week
+2014-12-08,35,890215,GROCERY I,2763.0,61.900000000000006,2701.1,0,above 500 units and 20x the normal busy week
+2014-12-08,35,258396,GROCERY I,2763.0,62.19999999999999,2700.8,0,above 500 units and 20x the normal busy week
+2016-12-05,24,305345,GROCERY I,2800.0,99.50000000000014,2700.5,0,above 500 units and 20x the normal busy week
+2014-12-08,35,828204,GROCERY I,2764.0,66.0,2698.0,0,above 500 units and 20x the normal busy week
+2014-12-08,35,115720,GROCERY I,2743.0,53.0,2690.0,0,above 500 units and 20x the normal busy week
+2014-12-08,35,105576,GROCERY I,2735.0,50.0,2685.0,0,above 500 units and 20x the normal busy week
+2014-12-08,35,638977,GROCERY I,2795.0,139.69999999999996,2655.3,0,above 500 units and 20x the normal busy week
+2016-05-30,31,161288,GROCERY I,2674.0,43.0,2631.0,3,above 500 units and 20x the normal busy week
+2013-11-11,44,841841,GROCERY I,2737.0,118.0,2619.0,0,above 500 units and 20x the normal busy week
+2014-12-08,35,1246784,GROCERY I,2744.0,131.0,2613.0,0,above 500 units and 20x the normal busy week
+2014-05-19,48,939662,GROCERY I,2732.0,124.0,2608.0,0,above 500 units and 20x the normal busy week
+2013-11-11,44,939663,GROCERY I,2711.0,114.0,2597.0,0,above 500 units and 20x the normal busy week
+2015-12-14,26,1324174,GROCERY I,2683.0,87.5,2595.5,0,above 500 units and 20x the normal busy week
+2015-12-14,26,1248391,GROCERY I,2674.0,99.0,2575.0,0,above 500 units and 20x the normal busy week
+2015-12-14,26,1354388,GROCERY I,2529.0,9.099999999999994,2519.9,0,above 500 units and 20x the normal busy week
+2015-12-14,26,913968,GROCERY I,2555.0,52.0,2503.0,0,above 500 units and 20x the normal busy week
+2015-12-14,26,939207,DAIRY,2560.0,61.69999999999999,2498.3,0,above 500 units and 20x the normal busy week
+2015-12-14,26,692531,GROCERY I,2529.0,32.44999999999999,2496.55,0,above 500 units and 20x the normal busy week
+2016-04-18,45,105577,GROCERY I,2570.0,76.85,2493.15,0,above 500 units and 20x the normal busy week
+2015-12-14,26,872307,GROCERY I,2556.0,66.0,2490.0,0,above 500 units and 20x the normal busy week
+2013-12-02,24,364865,GROCERY II,2602.0,119.0,2483.0,0,above 500 units and 20x the normal busy week
+2016-04-18,8,1166474,BEVERAGES,2609.0,128.24999999999991,2480.75,0,above 500 units and 20x the normal busy week
+2014-12-08,26,812751,"LIQUOR,WINE,BEER",2560.0,81.0,2479.0,0,above 500 units and 20x the normal busy week
+2013-12-02,24,305345,GROCERY I,2550.0,99.50000000000014,2450.5,0,above 500 units and 20x the normal busy week
+2016-04-18,51,1159415,GROCERY I,2542.0,92.0,2450.0,0,above 500 units and 20x the normal busy week
+2017-07-10,32,364413,CLEANING,2536.0,109.0,2427.0,2,above 500 units and 20x the normal busy week
+2015-09-28,42,757888,CLEANING,2476.0,57.0,2419.0,0,above 500 units and 20x the normal busy week
+2015-12-14,35,155499,GROCERY I,2452.0,35.5,2416.5,0,above 500 units and 20x the normal busy week
+2015-12-14,35,502067,GROCERY I,2427.0,13.0,2414.0,0,above 500 units and 20x the normal busy week
+2015-12-14,35,1345070,GROCERY I,2436.0,30.19999999999999,2405.8,0,above 500 units and 20x the normal busy week
+2015-12-14,35,577741,GROCERY I,2454.0,51.0,2403.0,0,above 500 units and 20x the normal busy week
+2015-12-14,35,1053944,GROCERY I,2434.0,33.0,2401.0,1,above 500 units and 20x the normal busy week
+2015-12-14,35,115720,GROCERY I,2441.0,43.0,2398.0,0,above 500 units and 20x the normal busy week
+2015-12-14,35,872307,GROCERY I,2430.0,32.14999999999998,2397.85,0,above 500 units and 20x the normal busy week
+2015-12-14,35,1165987,GROCERY I,2431.0,37.0,2394.0,0,above 500 units and 20x the normal busy week
+2015-12-14,35,105576,GROCERY I,2455.0,66.0,2389.0,0,above 500 units and 20x the normal busy week
+2015-12-14,35,749421,GROCERY I,2496.0,111.29999999999998,2384.7,0,above 500 units and 20x the normal busy week
+2013-11-25,41,373152,PERSONAL CARE,2406.0,23.0,2383.0,0,above 500 units and 20x the normal busy week
+2015-05-11,28,364834,GROCERY I,2408.0,25.0,2383.0,0,above 500 units and 20x the normal busy week
+2015-12-14,35,215327,GROCERY I,2421.0,39.0,2382.0,0,above 500 units and 20x the normal busy week
+2015-12-14,35,804503,GROCERY I,2426.0,59.099999999999994,2366.9,0,above 500 units and 20x the normal busy week
+2015-12-14,35,828204,GROCERY I,2436.0,71.0,2365.0,0,above 500 units and 20x the normal busy week
+2014-12-08,9,847569,GROCERY I,2388.0,38.0,2350.0,0,above 500 units and 20x the normal busy week
+2014-12-08,9,1084881,GROCERY I,2435.0,101.0,2334.0,0,above 500 units and 20x the normal busy week
+2014-12-08,9,459801,GROCERY I,2421.0,110.0,2311.0,0,above 500 units and 20x the normal busy week
+2014-03-24,41,308085,BEVERAGES,2388.0,88.0,2300.0,0,above 500 units and 20x the normal busy week
+2013-12-09,38,502067,GROCERY I,2396.0,104.0,2292.0,0,above 500 units and 20x the normal busy week
+2016-06-27,49,1379210,HOME AND KITCHEN I,2257.0,52.5,2204.5,6,above 500 units and 20x the normal busy week
+2016-04-18,45,1463808,BEVERAGES,2206.0,82.99999999999997,2123.0,1,above 500 units and 20x the normal busy week
+2015-11-09,2,1078288,GROCERY I,2128.0,36.0,2092.0,0,above 500 units and 20x the normal busy week
+2015-11-09,2,683720,GROCERY I,2125.0,37.0,2088.0,0,above 500 units and 20x the normal busy week
+2015-11-09,2,364724,GROCERY I,2162.0,83.0,2079.0,1,above 500 units and 20x the normal busy week
+2015-11-09,2,1012787,GROCERY I,2140.0,61.19999999999999,2078.8,0,above 500 units and 20x the normal busy week
+2015-11-09,2,886398,GROCERY I,2133.0,54.19999999999999,2078.8,0,above 500 units and 20x the normal busy week
+2015-11-09,2,2011073,GROCERY I,2141.0,76.19999999999999,2064.8,0,above 500 units and 20x the normal busy week
+2016-12-12,35,155499,GROCERY I,2103.0,39.0,2064.0,0,above 500 units and 20x the normal busy week
+2016-04-18,45,1012788,GROCERY I,2117.0,99.1,2017.9,0,above 500 units and 20x the normal busy week
+2016-12-12,35,105576,GROCERY I,2052.0,50.0,2002.0,1,above 500 units and 20x the normal busy week
+2013-06-03,44,872310,GROCERY I,2003.0,23.0,1980.0,0,above 500 units and 20x the normal busy week
+2016-04-18,2,1229025,PERSONAL CARE,2015.0,36.0,1979.0,0,above 500 units and 20x the normal busy week
+2016-09-19,21,1047395,CLEANING,2012.0,52.39999999999998,1959.6,0,above 500 units and 20x the normal busy week
+2016-12-12,35,567579,GROCERY I,1947.0,15.0,1932.0,0,above 500 units and 20x the normal busy week
+2016-12-12,35,1345070,GROCERY I,1961.0,30.19999999999999,1930.8,0,above 500 units and 20x the normal busy week
+2016-12-12,35,554144,GROCERY I,1958.0,28.0,1930.0,0,above 500 units and 20x the normal busy week
+2016-12-12,35,215327,GROCERY I,1956.0,29.899999999999977,1926.1,1,above 500 units and 20x the normal busy week
+2015-03-30,20,1239862,POULTRY,1974.5240000000001,50.19799999999999,1924.326,1,above 500 units and 20x the normal busy week
+2016-12-12,35,115720,GROCERY I,1962.0,43.0,1919.0,0,above 500 units and 20x the normal busy week
+2016-12-12,35,2002469,GROCERY I,1995.0,77.0,1918.0,0,above 500 units and 20x the normal busy week
+2016-12-12,35,804503,GROCERY I,1972.0,59.099999999999994,1912.9,0,above 500 units and 20x the normal busy week
+2017-03-27,9,554145,GROCERY I,1993.0,86.1,1906.9,0,above 500 units and 20x the normal busy week
+2016-12-12,35,828204,GROCERY I,1970.0,66.0,1904.0,0,above 500 units and 20x the normal busy week
+2014-12-22,31,1464031,BEVERAGES,1951.0,50.599999999999994,1900.4,0,above 500 units and 20x the normal busy week
+2014-12-22,31,115720,GROCERY I,1984.0,86.0,1898.0,0,above 500 units and 20x the normal busy week
+2016-12-12,35,724498,GROCERY I,1962.0,65.0,1897.0,0,above 500 units and 20x the normal busy week
+2014-12-22,31,554145,GROCERY I,1911.0,36.0,1875.0,0,above 500 units and 20x the normal busy week
+2014-12-22,31,1354388,GROCERY I,1933.0,62.0,1871.0,0,above 500 units and 20x the normal busy week
+2016-12-12,10,1913258,CLEANING,1915.0,52.0,1863.0,0,above 500 units and 20x the normal busy week
+2017-03-20,26,870545,PERSONAL CARE,1928.0,75.59999999999997,1852.4,0,above 500 units and 20x the normal busy week
+2014-12-22,31,222975,GROCERY I,1890.0,55.44999999999993,1834.5500000000002,0,above 500 units and 20x the normal busy week
+2013-12-02,44,472314,GROCERY I,1919.0,89.0,1830.0,0,above 500 units and 20x the normal busy week
+2016-12-12,2,949053,GROCERY I,1878.0,62.349999999999994,1815.65,5,above 500 units and 20x the normal busy week
+2017-07-24,16,164647,CLEANING,1897.0,92.29999999999998,1804.7,4,above 500 units and 20x the normal busy week
+2016-12-12,2,1471461,DAIRY,1816.0,34.19999999999999,1781.8,4,above 500 units and 20x the normal busy week
+2016-12-26,44,1963752,HOME AND KITCHEN I,1808.0,27.699999999999996,1780.3,2,above 500 units and 20x the normal busy week
+2015-05-11,28,414426,GROCERY I,1821.0,41.099999999999994,1779.9,0,above 500 units and 20x the normal busy week
+2015-05-11,28,464339,GROCERY I,1825.0,58.94999999999993,1766.0500000000002,0,above 500 units and 20x the normal busy week
+2014-12-15,18,1576262,CELEBRATION,1783.0,17.950000000000003,1765.05,0,above 500 units and 20x the normal busy week
+2015-05-11,28,215331,GROCERY I,1832.0,81.59999999999997,1750.4,0,above 500 units and 20x the normal busy week
+2015-05-11,28,464336,GROCERY I,1820.0,70.19999999999999,1749.8,0,above 500 units and 20x the normal busy week
+2015-01-26,18,679442,BEVERAGES,1774.0,71.39999999999995,1702.6000000000001,0,above 500 units and 20x the normal busy week
+2014-10-06,44,1457178,HOME CARE,1725.0,38.0,1687.0,0,above 500 units and 20x the normal busy week
+2014-10-06,44,1178697,CLEANING,1711.0,29.0,1682.0,0,above 500 units and 20x the normal busy week
+2014-10-06,53,129297,GROCERY I,1686.0,31.69999999999999,1654.3,0,above 500 units and 20x the normal busy week
+2016-04-18,45,2010676,GROCERY I,1730.0,83.0,1647.0,0,above 500 units and 20x the normal busy week
+2016-06-06,53,168989,GROCERY I,1657.0,24.0,1633.0,0,above 500 units and 20x the normal busy week
+2014-09-22,50,308085,BEVERAGES,1653.0,52.44999999999993,1600.5500000000002,0,above 500 units and 20x the normal busy week
+2014-07-21,44,1457178,HOME CARE,1625.0,37.0,1588.0,0,above 500 units and 20x the normal busy week
+2016-12-12,35,129297,GROCERY I,1603.0,16.0,1587.0,0,above 500 units and 20x the normal busy week
+2014-01-20,44,1457178,HOME CARE,1620.0,37.0,1583.0,0,above 500 units and 20x the normal busy week
+2015-12-07,3,1157562,GROCERY I,1647.0,82.24999999999997,1564.75,0,above 500 units and 20x the normal busy week
+2016-09-12,45,1939221,BEVERAGES,1600.0,62.39999999999995,1537.6000000000001,0,above 500 units and 20x the normal busy week
+2015-03-23,23,210798,GROCERY I,1552.0,46.0,1506.0,0,above 500 units and 20x the normal busy week
+2015-12-07,42,913964,GROCERY I,1543.0,39.0,1504.0,0,above 500 units and 20x the normal busy week
+2014-12-08,34,514149,GROCERY I,1510.0,20.0,1490.0,0,above 500 units and 20x the normal busy week
+2014-12-08,34,358231,CLEANING,1546.0,62.0,1484.0,0,above 500 units and 20x the normal busy week
+2016-07-25,18,1898961,BEVERAGES,1518.0,55.0,1463.0,0,above 500 units and 20x the normal busy week
+2016-07-25,18,1898959,BEVERAGES,1511.0,49.199999999999974,1461.8,0,above 500 units and 20x the normal busy week
+2016-07-25,18,1898960,BEVERAGES,1524.0,71.0,1453.0,0,above 500 units and 20x the normal busy week
+2014-12-08,26,1157699,GROCERY I,1467.0,19.0,1448.0,0,above 500 units and 20x the normal busy week
+2016-03-14,44,1392256,HOME AND KITCHEN II,1502.0,60.99999999999994,1441.0,0,above 500 units and 20x the normal busy week
+2014-12-08,26,864508,GROCERY I,1504.0,67.0,1437.0,0,above 500 units and 20x the normal busy week
+2013-04-01,51,114800,PERSONAL CARE,1487.0,50.0,1437.0,0,above 500 units and 20x the normal busy week
+2015-12-07,42,838415,DAIRY,1486.0,52.0,1434.0,0,above 500 units and 20x the normal busy week
+2015-12-07,42,1105831,GROCERY I,1476.0,42.599999999999966,1433.4,0,above 500 units and 20x the normal busy week
+2013-12-02,34,457688,CLEANING,1484.0,61.0,1423.0,0,above 500 units and 20x the normal busy week
+2014-12-08,26,1463632,BEVERAGES,1487.0,68.0,1419.0,0,above 500 units and 20x the normal busy week
+2014-03-31,51,114800,PERSONAL CARE,1464.0,48.599999999999966,1415.4,0,above 500 units and 20x the normal busy week
+2013-09-30,51,114800,PERSONAL CARE,1468.0,54.0,1414.0,0,above 500 units and 20x the normal busy week
+2016-04-18,28,716250,BEVERAGES,1474.0,67.0,1407.0,0,above 500 units and 20x the normal busy week
+2016-11-14,26,812751,"LIQUOR,WINE,BEER",1447.0,42.5,1404.5,0,above 500 units and 20x the normal busy week
+2015-11-02,25,1370564,HOME AND KITCHEN I,1440.0,60.0,1380.0,0,above 500 units and 20x the normal busy week
+2015-09-07,26,1071949,BEVERAGES,1358.0,9.149999999999977,1348.85,0,above 500 units and 20x the normal busy week
+2017-02-06,46,1339795,GROCERY I,1360.0,53.19999999999993,1306.8000000000002,0,above 500 units and 20x the normal busy week
+2013-12-16,34,115720,GROCERY I,1368.0,67.35,1300.65,0,above 500 units and 20x the normal busy week
+2017-03-27,9,1463483,BEVERAGES,1344.0,54.0,1290.0,2,above 500 units and 20x the normal busy week
+2013-12-16,34,155499,GROCERY I,1344.0,64.39999999999998,1279.6,0,above 500 units and 20x the normal busy week
+2014-10-27,1,1576262,CELEBRATION,1310.0,33.79999999999998,1276.2,0,above 500 units and 20x the normal busy week
+2015-12-21,46,223068,GROCERY I,1312.0,41.0,1271.0,0,above 500 units and 20x the normal busy week
+2015-12-21,46,205557,GROCERY I,1288.0,22.44999999999999,1265.55,0,above 500 units and 20x the normal busy week
+2015-12-14,10,788708,FROZEN FOODS,1280.0,16.939,1263.061,0,above 500 units and 20x the normal busy week
+2014-03-17,13,838832,GROCERY I,1283.0,35.0,1248.0,0,above 500 units and 20x the normal busy week
+2014-03-17,13,1146785,GROCERY I,1296.0,57.19999999999993,1238.8000000000002,0,above 500 units and 20x the normal busy week
+2013-05-06,11,108831,POULTRY,1296.333,58.06219999999995,1238.2708000000002,0,above 500 units and 20x the normal busy week
+2015-12-07,2,305227,GROCERY I,1287.0,58.999999999999886,1228.0,0,above 500 units and 20x the normal busy week
+2016-11-21,41,1466827,GROCERY I,1284.0,63.0,1221.0,5,above 500 units and 20x the normal busy week
+2014-12-15,37,1235364,GROCERY I,1226.0,23.599999999999994,1202.4,0,above 500 units and 20x the normal busy week
+2017-03-20,51,114800,PERSONAL CARE,1251.0,48.599999999999966,1202.4,0,above 500 units and 20x the normal busy week
+2016-11-14,24,683720,GROCERY I,1232.0,30.19999999999999,1201.8,0,above 500 units and 20x the normal busy week
+2016-11-14,24,765519,GROCERY I,1228.0,27.0,1201.0,0,above 500 units and 20x the normal busy week
+2013-12-09,38,1093344,GROCERY I,1230.0,31.0,1199.0,0,above 500 units and 20x the normal busy week
+2016-11-14,24,627885,GROCERY I,1219.0,27.69999999999999,1191.3,0,above 500 units and 20x the normal busy week
+2014-08-25,44,1178697,CLEANING,1223.0,32.0,1191.0,0,above 500 units and 20x the normal busy week
+2016-09-19,41,1114903,CLEANING,1209.0,18.0,1191.0,4,above 500 units and 20x the normal busy week
+2016-12-12,26,870544,PERSONAL CARE,1247.0,56.0,1191.0,6,above 500 units and 20x the normal busy week
+2015-10-26,44,627885,GROCERY I,1212.0,31.0,1181.0,0,above 500 units and 20x the normal busy week
+2013-12-09,37,752167,GROCERY I,1210.0,29.0,1181.0,0,above 500 units and 20x the normal busy week
+2016-09-19,41,214859,CLEANING,1215.0,43.0,1172.0,4,above 500 units and 20x the normal busy week
+2016-03-28,11,1060036,BEVERAGES,1221.0,52.84999999999985,1168.15,0,above 500 units and 20x the normal busy week
+2017-06-12,49,938576,GROCERY I,1158.0,56.0,1102.0,6,above 500 units and 20x the normal busy week
+2016-12-05,37,1250226,GROCERY I,1119.0,27.099999999999994,1091.9,0,above 500 units and 20x the normal busy week
+2014-03-24,44,1457178,HOME CARE,1123.0,37.0,1086.0,0,above 500 units and 20x the normal busy week
+2013-12-09,38,627887,GROCERY I,1126.0,55.0,1071.0,0,above 500 units and 20x the normal busy week
+2016-04-18,8,1253765,PERSONAL CARE,1018.0,24.0,994.0,0,above 500 units and 20x the normal busy week
+2016-04-18,6,1463805,BEVERAGES,1039.0,46.0,993.0,0,above 500 units and 20x the normal busy week
+2016-05-16,34,1102976,BEVERAGES,1020.0,40.0,980.0,0,above 500 units and 20x the normal busy week
+2016-04-18,2,1229028,PERSONAL CARE,1013.0,39.5,973.5,0,above 500 units and 20x the normal busy week
+2014-03-17,36,1388559,HOME AND KITCHEN I,1000.0,47.599999999999994,952.4,0,above 500 units and 20x the normal busy week
+2014-10-20,38,208699,GROCERY I,983.0,32.099999999999994,950.9,0,above 500 units and 20x the normal busy week
+2016-05-02,21,1401735,PERSONAL CARE,908.0,7.6499999999999915,900.35,0,above 500 units and 20x the normal busy week
+2014-04-21,27,464339,GROCERY I,939.0,46.0,893.0,0,above 500 units and 20x the normal busy week
+2015-04-06,28,215332,GROCERY I,904.0,17.0,887.0,0,above 500 units and 20x the normal busy week
+2015-04-06,28,364834,GROCERY I,907.0,25.0,882.0,0,above 500 units and 20x the normal busy week
+2015-02-09,4,1089045,CLEANING,900.0,44.799999999999955,855.2,0,above 500 units and 20x the normal busy week
+2016-12-19,26,1084425,BEVERAGES,841.0,16.799999999999983,824.2,5,above 500 units and 20x the normal busy week
+2016-12-19,26,638308,GROCERY I,833.0,10.0,823.0,0,above 500 units and 20x the normal busy week
+2016-12-19,26,2028696,BEVERAGES,840.0,19.25,820.75,2,above 500 units and 20x the normal busy week
+2016-12-19,26,207857,GROCERY I,849.0,30.749999999999886,818.2500000000001,0,above 500 units and 20x the normal busy week
+2016-12-19,26,368260,GROCERY I,838.0,20.19999999999999,817.8,0,above 500 units and 20x the normal busy week
+2016-12-19,26,1354383,GROCERY I,842.0,32.0,810.0,0,above 500 units and 20x the normal busy week
+2016-12-19,26,315277,GROCERY I,833.0,26.0,807.0,0,above 500 units and 20x the normal busy week
+2014-12-15,26,1235364,GROCERY I,813.0,19.0,794.0,0,above 500 units and 20x the normal busy week
+2013-11-25,41,793346,PERSONAL CARE,809.0,17.0,792.0,0,above 500 units and 20x the normal busy week
+2015-11-30,26,1162933,GROCERY I,799.0,22.150000000000006,776.85,0,above 500 units and 20x the normal busy week
+2015-11-30,26,638308,GROCERY I,785.0,10.0,775.0,0,above 500 units and 20x the normal busy week
+2015-11-30,26,368260,GROCERY I,790.0,20.19999999999999,769.8,0,above 500 units and 20x the normal busy week
+2015-11-30,26,258396,GROCERY I,799.0,35.0,764.0,0,above 500 units and 20x the normal busy week
+2015-11-30,26,315277,GROCERY I,785.0,26.0,759.0,0,above 500 units and 20x the normal busy week
+2015-12-21,21,554145,GROCERY I,787.0,29.499999999999943,757.5,0,above 500 units and 20x the normal busy week
+2015-12-21,21,839367,BEVERAGES,786.0,35.69999999999999,750.3,0,above 500 units and 20x the normal busy week
+2015-12-21,21,1418842,GROCERY I,761.0,18.75,742.25,0,above 500 units and 20x the normal busy week
+2015-10-12,9,752167,GROCERY I,755.0,15.0,740.0,0,above 500 units and 20x the normal busy week
+2017-05-29,30,872307,GROCERY I,767.0,35.349999999999994,731.65,3,above 500 units and 20x the normal busy week
+2014-09-15,24,116311,CLEANING,708.0,15.0,693.0,0,above 500 units and 20x the normal busy week
+2014-04-07,32,819933,BEVERAGES,727.0,34.0,693.0,0,above 500 units and 20x the normal busy week
+2016-11-14,22,1094238,GROCERY I,704.0,12.349999999999994,691.65,0,above 500 units and 20x the normal busy week
+2016-11-14,22,749421,GROCERY I,701.0,20.5,680.5,0,above 500 units and 20x the normal busy week
+2014-11-17,48,223068,GROCERY I,701.0,23.0,678.0,0,above 500 units and 20x the normal busy week
+2016-04-18,8,114799,PERSONAL CARE,697.0,27.0,670.0,0,above 500 units and 20x the normal busy week
+2014-11-17,48,315713,GROCERY I,697.0,32.14999999999998,664.85,0,above 500 units and 20x the normal busy week
+2016-11-21,5,1937039,BEVERAGES,674.0,31.0,643.0,4,above 500 units and 20x the normal busy week
+2016-12-19,36,155621,GROCERY I,662.0,21.0,641.0,4,above 500 units and 20x the normal busy week
+2015-07-06,36,116018,GROCERY I,655.0,23.0,632.0,0,above 500 units and 20x the normal busy week
+2016-11-21,21,518094,BEVERAGES,661.0,30.75,630.25,5,above 500 units and 20x the normal busy week
+2016-11-21,5,1936931,BEVERAGES,641.0,29.0,612.0,2,above 500 units and 20x the normal busy week
+2017-01-02,46,1939221,BEVERAGES,628.0,28.0,600.0,0,above 500 units and 20x the normal busy week
+2016-04-25,20,1114754,CLEANING,601.0,4.0,597.0,0,above 500 units and 20x the normal busy week
+2017-01-23,44,1963919,GROCERY I,608.0,15.0,593.0,0,above 500 units and 20x the normal busy week
+2014-01-20,13,1464031,BEVERAGES,600.0,9.0,591.0,0,above 500 units and 20x the normal busy week
+2015-11-02,13,1464028,BEVERAGES,606.0,18.0,588.0,2,above 500 units and 20x the normal busy week
+2015-05-11,28,215332,GROCERY I,605.0,17.0,588.0,0,above 500 units and 20x the normal busy week
+2016-06-20,22,1463483,BEVERAGES,607.0,24.599999999999994,582.4,0,above 500 units and 20x the normal busy week
+2014-02-17,12,1047695,BEVERAGES,590.0,21.0,569.0,0,above 500 units and 20x the normal busy week
+2014-12-08,25,1366213,HOME AND KITCHEN I,587.0,19.4,567.6,0,above 500 units and 20x the normal busy week
+2016-12-12,34,1958226,BEVERAGES,574.0,22.700000000000003,551.3,7,above 500 units and 20x the normal busy week
+2015-11-23,2,627885,GROCERY I,565.0,17.44999999999999,547.55,0,above 500 units and 20x the normal busy week
+2015-11-23,2,638308,GROCERY I,565.0,24.69999999999999,540.3,0,above 500 units and 20x the normal busy week
+2016-12-12,40,1466049,BEVERAGES,555.0,19.0,536.0,0,above 500 units and 20x the normal busy week
+2014-12-15,45,872306,GROCERY I,554.0,22.0,532.0,0,above 500 units and 20x the normal busy week
+2014-12-15,26,1464091,BEVERAGES,548.0,18.0,530.0,0,above 500 units and 20x the normal busy week
+2013-12-16,51,750856,GROCERY I,539.0,9.0,530.0,0,above 500 units and 20x the normal busy week
+2016-04-18,45,1426023,GROCERY I,548.0,23.799999999999997,524.2,0,above 500 units and 20x the normal busy week
+2017-06-26,21,1360010,HOME AND KITCHEN II,544.0,23.0,521.0,7,above 500 units and 20x the normal busy week
+2016-11-28,49,1104725,BEVERAGES,529.0,24.0,505.0,0,above 500 units and 20x the normal busy week
+2016-11-28,49,1162935,GROCERY I,505.0,10.0,495.0,0,above 500 units and 20x the normal busy week
+2015-01-19,46,1370589,HOME AND KITCHEN I,502.0,10.349999999999994,491.65,0,above 500 units and 20x the normal busy week
+2016-11-28,49,627887,GROCERY I,514.0,24.0,490.0,0,above 500 units and 20x the normal busy week
+2017-03-27,14,1370572,HOME AND KITCHEN I,501.0,16.39999999999999,484.6,0,above 500 units and 20x the normal busy week
+2016-04-18,7,2011328,GROCERY I,507.0,25.0,482.0,0,above 500 units and 20x the normal busy week

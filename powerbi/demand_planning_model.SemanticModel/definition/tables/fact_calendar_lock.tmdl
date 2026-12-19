@@ -1,0 +1,52 @@
+/// Stock saved by locking the promotion calendar 4, 8 or 12 weeks ahead. Simulated.
+table fact_calendar_lock
+	lineageTag: 83c4fd55-d45d-466c-8f2e-f60bf67c5db2
+
+	column calendar_locked_weeks_ahead
+		dataType: int64
+		formatString: 0
+		lineageTag: 4bb4c86a-140e-4b82-a8d8-1f0b41ab368c
+		summarizeBy: none
+		sourceColumn: calendar_locked_weeks_ahead
+
+	column saved_fresh
+		dataType: double
+		formatString: #,##0
+		lineageTag: fe524d56-ecb0-4626-bbbe-0420e438cabf
+		sourceColumn: saved_fresh
+
+	column saved_ambient
+		dataType: double
+		formatString: #,##0
+		lineageTag: e275c0d6-7784-444b-9621-03b4588eca87
+		sourceColumn: saved_ambient
+
+	column saved_hardlines
+		dataType: double
+		formatString: #,##0
+		lineageTag: 75aef2c1-f787-4ec0-ad0c-04ab4ba1bc9d
+		sourceColumn: saved_hardlines
+
+	column saved_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 87ad08a8-9981-46a3-928c-9d0260c533f3
+		sourceColumn: saved_units
+
+	column safety_stock_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 05998822-34bc-49a9-b19d-65f28bb7e2ed
+		sourceColumn: safety_stock_units
+
+	column saved_pct_of_safety_stock
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: f64ce089-4b22-4710-966e-0a4db602c34a
+		summarizeBy: average
+		sourceColumn: saved_pct_of_safety_stock
+
+	partition fact_calendar_lock = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_calendar_lock.csv"), {{"calendar_locked_weeks_ahead", Int64.Type}, {"saved_fresh", type number}, {"saved_ambient", type number}, {"saved_hardlines", type number}, {"saved_units", type number}, {"safety_stock_units", type number}, {"saved_pct_of_safety_stock", type number}}, "en-US") in T
+

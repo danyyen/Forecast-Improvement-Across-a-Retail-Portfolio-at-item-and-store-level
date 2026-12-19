@@ -1,0 +1,43 @@
+/// Orders by week for each option. Simulated.
+table fact_option_orders_by_week
+	lineageTag: d733496f-1836-4112-9ce6-72615aaad752
+
+	column ask
+		dataType: string
+		lineageTag: 3854bd04-bfe1-4822-9d23-ee083138a7a6
+		sourceColumn: ask
+
+	column option
+		dataType: string
+		lineageTag: 590a982f-208f-4c0d-9981-966d9d5118b4
+		sourceColumn: option
+
+	column week
+		dataType: int64
+		formatString: 0
+		lineageTag: d956ee99-13f6-4fde-a433-ba5ea3717783
+		summarizeBy: none
+		sourceColumn: week
+
+	column orders_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 9e8a724c-bcd7-4603-8068-bf52edb024ac
+		sourceColumn: orders_units
+
+	column week_start
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: bee83fbb-d94c-49cc-a025-d161ec8d0af1
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_option_orders_by_week = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_option_orders_by_week.csv"), {{"ask", type text}, {"option", type text}, {"week", Int64.Type}, {"orders_units", type number}, {"week_start", type date}}, "en-US") in T
+

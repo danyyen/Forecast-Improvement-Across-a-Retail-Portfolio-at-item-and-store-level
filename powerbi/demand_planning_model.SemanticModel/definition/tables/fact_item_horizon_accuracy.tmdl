@@ -1,0 +1,44 @@
+/// Full backtest error for each item and each week ahead. Use the Accuracy by Weeks Ahead measure.
+table fact_item_horizon_accuracy
+	lineageTag: 443c714b-575e-47fe-8aa0-6c1201726ff2
+
+	column item_nbr
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f4cef74d-1593-4c12-9a71-975d73320d99
+		summarizeBy: none
+		sourceColumn: item_nbr
+
+	column weeks_ahead
+		dataType: int64
+		formatString: 0
+		lineageTag: 70eafaf7-480b-47f8-9716-70c851fa46a7
+		summarizeBy: none
+		sourceColumn: weeks_ahead
+
+	column units_scored
+		dataType: double
+		formatString: #,##0
+		lineageTag: e37a5fc7-d282-4a09-879c-9f40a5ef8d34
+		summarizeBy: sum
+		sourceColumn: units_scored
+
+	column abs_error_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 4829dbc2-751f-4ab6-be62-19ba4ec80c61
+		summarizeBy: sum
+		sourceColumn: abs_error_units
+
+	column signed_error_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 41ecf234-7e1a-4224-b96e-e2b5d893362e
+		summarizeBy: sum
+		sourceColumn: signed_error_units
+
+	partition fact_item_horizon_accuracy = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_item_horizon_accuracy.csv"), {{"item_nbr", Int64.Type}, {"weeks_ahead", Int64.Type}, {"units_scored", type number}, {"abs_error_units", type number}, {"signed_error_units", type number}}, "en-US") in T
+

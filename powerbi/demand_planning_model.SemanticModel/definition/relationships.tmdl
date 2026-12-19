@@ -1,0 +1,72 @@
+relationship dim_family_to_dim_item
+	fromColumn: dim_item.family
+	toColumn: dim_family.family
+
+relationship dim_family_to_fact_history_family_week
+	fromColumn: fact_history_family_week.family
+	toColumn: dim_family.family
+
+relationship dim_family_to_fact_supply_by_family_week
+	fromColumn: fact_supply_by_family_week.family
+	toColumn: dim_family.family
+
+relationship dim_item_to_fact_forecast
+	fromColumn: fact_forecast.item_nbr
+	toColumn: dim_item.item_nbr
+
+relationship dim_item_to_fact_shipment_plan
+	fromColumn: fact_shipment_plan.item_nbr
+	toColumn: dim_item.item_nbr
+
+relationship dim_item_to_fact_stockout_risk
+	fromColumn: fact_stockout_risk.item_nbr
+	toColumn: dim_item.item_nbr
+
+relationship dim_item_to_fact_planner_queue
+	fromColumn: fact_planner_queue.item_nbr
+	toColumn: dim_item.item_nbr
+
+relationship dim_item_to_fact_item_accuracy
+	fromColumn: fact_item_accuracy.item_nbr
+	toColumn: dim_item.item_nbr
+
+relationship dim_week_to_fact_forecast
+	fromColumn: fact_forecast.week_start
+	toColumn: dim_week.week_start
+
+relationship dim_week_to_fact_shipment_plan
+	fromColumn: fact_shipment_plan.week_start
+	toColumn: dim_week.week_start
+
+relationship dim_week_to_fact_history_family_week
+	fromColumn: fact_history_family_week.week_start
+	toColumn: dim_week.week_start
+
+relationship dim_week_to_fact_supply_by_week
+	fromColumn: fact_supply_by_week.week_start
+	toColumn: dim_week.week_start
+
+relationship dim_week_to_fact_supply_by_family_week
+	fromColumn: fact_supply_by_family_week.week_start
+	toColumn: dim_week.week_start
+
+relationship dim_week_to_fact_scenarios_by_week
+	fromColumn: fact_scenarios_by_week.week_start
+	toColumn: dim_week.week_start
+
+relationship dim_week_to_fact_option_orders_by_week
+	fromColumn: fact_option_orders_by_week.week_start
+	toColumn: dim_week.week_start
+
+relationship dim_date_to_dim_week
+	fromColumn: dim_week.week_start
+	toColumn: dim_date.Date
+
+relationship fact_item_horizon_accuracy_item_nbr_dim_item_item_nbr
+	fromColumn: fact_item_horizon_accuracy.item_nbr
+	toColumn: dim_item.item_nbr
+
+relationship fact_backtest_by_cycle_item_nbr_dim_item_item_nbr
+	fromColumn: fact_backtest_by_cycle.item_nbr
+	toColumn: dim_item.item_nbr
+

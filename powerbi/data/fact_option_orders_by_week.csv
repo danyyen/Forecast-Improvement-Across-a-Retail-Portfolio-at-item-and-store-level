@@ -1,0 +1,169 @@
+ask,option,week,orders_units,week_start
+Service target,90% for every item,1,3197330.3,2017-08-14
+Service target,90% for every item,2,5434461.7,2017-08-21
+Service target,90% for every item,3,5312139.4,2017-08-28
+Service target,90% for every item,4,4852580.5,2017-09-04
+Service target,90% for every item,5,4770980.0,2017-09-11
+Service target,90% for every item,6,5751413.1,2017-09-18
+Service target,90% for every item,7,5185637.9,2017-09-25
+Service target,90% for every item,8,4786497.8,2017-10-02
+Service target,90% for every item,9,4574148.4,2017-10-09
+Service target,90% for every item,10,5746782.2,2017-10-16
+Service target,90% for every item,11,5920051.8,2017-10-23
+Service target,90% for every item,12,5832921.6,2017-10-30
+Service target,95% for every item,1,5249513.5,2017-08-14
+Service target,95% for every item,2,5687453.4,2017-08-21
+Service target,95% for every item,3,5330954.4,2017-08-28
+Service target,95% for every item,4,4936067.4,2017-09-04
+Service target,95% for every item,5,4933897.7,2017-09-11
+Service target,95% for every item,6,6003943.8,2017-09-18
+Service target,95% for every item,7,5387068.7,2017-09-25
+Service target,95% for every item,8,4951608.3,2017-10-02
+Service target,95% for every item,9,4665086.8,2017-10-09
+Service target,95% for every item,10,6006949.8,2017-10-16
+Service target,95% for every item,11,6206883.4,2017-10-23
+Service target,95% for every item,12,6123338.1,2017-10-30
+Service target,97% for every item,1,7242407.7,2017-08-14
+Service target,97% for every item,2,5786491.5,2017-08-21
+Service target,97% for every item,3,5343391.4,2017-08-28
+Service target,97% for every item,4,4966844.1,2017-09-04
+Service target,97% for every item,5,5029656.3,2017-09-11
+Service target,97% for every item,6,6179031.4,2017-09-18
+Service target,97% for every item,7,5516197.8,2017-09-25
+Service target,97% for every item,8,5055795.4,2017-10-02
+Service target,97% for every item,9,4710667.0,2017-10-09
+Service target,97% for every item,10,6189792.1,2017-10-16
+Service target,97% for every item,11,6416056.6,2017-10-23
+Service target,97% for every item,12,6337387.6,2017-10-30
+Service target,98% for every item,1,9059938.8,2017-08-14
+Service target,98% for every item,2,5842577.9,2017-08-21
+Service target,98% for every item,3,5363097.3,2017-08-28
+Service target,98% for every item,4,4977386.0,2017-09-04
+Service target,98% for every item,5,5085754.4,2017-09-11
+Service target,98% for every item,6,6305173.5,2017-09-18
+Service target,98% for every item,7,5609657.5,2017-09-25
+Service target,98% for every item,8,5125114.9,2017-10-02
+Service target,98% for every item,9,4729246.0,2017-10-09
+Service target,98% for every item,10,6325434.8,2017-10-16
+Service target,98% for every item,11,6579642.7,2017-10-23
+Service target,98% for every item,12,6502255.5,2017-10-30
+Service target,99% for every item,1,12165107.2,2017-08-14
+Service target,99% for every item,2,5917579.9,2017-08-21
+Service target,99% for every item,3,5401516.8,2017-08-28
+Service target,99% for every item,4,4966954.2,2017-09-04
+Service target,99% for every item,5,5135289.4,2017-09-11
+Service target,99% for every item,6,6486085.3,2017-09-18
+Service target,99% for every item,7,5730729.3,2017-09-25
+Service target,99% for every item,8,5207105.8,2017-10-02
+Service target,99% for every item,9,4722825.9,2017-10-09
+Service target,99% for every item,10,6527097.1,2017-10-16
+Service target,99% for every item,11,6823598.2,2017-10-23
+Service target,99% for every item,12,6751324.1,2017-10-30
+Service target,99.5% for every item,1,16068477.0,2017-08-14
+Service target,99.5% for every item,2,5997855.5,2017-08-21
+Service target,99.5% for every item,3,5442576.2,2017-08-28
+Service target,99.5% for every item,4,4919060.0,2017-09-04
+Service target,99.5% for every item,5,5138553.8,2017-09-11
+Service target,99.5% for every item,6,6658689.3,2017-09-18
+Service target,99.5% for every item,7,5833238.2,2017-09-25
+Service target,99.5% for every item,8,5260020.8,2017-10-02
+Service target,99.5% for every item,9,4664299.1,2017-10-09
+Service target,99.5% for every item,10,6727640.9,2017-10-16
+Service target,99.5% for every item,11,7083049.2,2017-10-23
+Service target,99.5% for every item,12,7017416.2,2017-10-30
+Supplier delivery,Late deliveries as simulated,1,5249513.5,2017-08-14
+Supplier delivery,Late deliveries as simulated,2,5687453.4,2017-08-21
+Supplier delivery,Late deliveries as simulated,3,5330954.4,2017-08-28
+Supplier delivery,Late deliveries as simulated,4,4936067.4,2017-09-04
+Supplier delivery,Late deliveries as simulated,5,4933897.7,2017-09-11
+Supplier delivery,Late deliveries as simulated,6,6003943.8,2017-09-18
+Supplier delivery,Late deliveries as simulated,7,5387068.7,2017-09-25
+Supplier delivery,Late deliveries as simulated,8,4951608.3,2017-10-02
+Supplier delivery,Late deliveries as simulated,9,4665086.8,2017-10-09
+Supplier delivery,Late deliveries as simulated,10,6006949.8,2017-10-16
+Supplier delivery,Late deliveries as simulated,11,6206883.4,2017-10-23
+Supplier delivery,Late deliveries as simulated,12,6123338.1,2017-10-30
+Supplier delivery,Late deliveries halved,1,5249513.5,2017-08-14
+Supplier delivery,Late deliveries halved,2,5687453.4,2017-08-21
+Supplier delivery,Late deliveries halved,3,5341876.6,2017-08-28
+Supplier delivery,Late deliveries halved,4,5047831.5,2017-09-04
+Supplier delivery,Late deliveries halved,5,5057735.0,2017-09-11
+Supplier delivery,Late deliveries halved,6,6106101.7,2017-09-18
+Supplier delivery,Late deliveries halved,7,5479136.4,2017-09-25
+Supplier delivery,Late deliveries halved,8,5056517.5,2017-10-02
+Supplier delivery,Late deliveries halved,9,4796509.8,2017-10-09
+Supplier delivery,Late deliveries halved,10,6111593.5,2017-10-16
+Supplier delivery,Late deliveries halved,11,6303504.7,2017-10-23
+Supplier delivery,Late deliveries halved,12,6229120.6,2017-10-30
+Supplier delivery,No late deliveries,1,5249513.5,2017-08-14
+Supplier delivery,No late deliveries,2,5687453.4,2017-08-21
+Supplier delivery,No late deliveries,3,5352335.8,2017-08-28
+Supplier delivery,No late deliveries,4,5161770.8,2017-09-04
+Supplier delivery,No late deliveries,5,5184255.4,2017-09-11
+Supplier delivery,No late deliveries,6,6217618.7,2017-09-18
+Supplier delivery,No late deliveries,7,5588235.7,2017-09-25
+Supplier delivery,No late deliveries,8,5178194.7,2017-10-02
+Supplier delivery,No late deliveries,9,4945499.9,2017-10-09
+Supplier delivery,No late deliveries,10,6232577.0,2017-10-16
+Supplier delivery,No late deliveries,11,6420743.0,2017-10-23
+Supplier delivery,No late deliveries,12,6352019.8,2017-10-30
+Reaction speed,"Demand 20% higher, noticed after 1 week",1,5249513.5,2017-08-14
+Reaction speed,"Demand 20% higher, noticed after 1 week",2,11032025.5,2017-08-21
+Reaction speed,"Demand 20% higher, noticed after 1 week",3,6195103.6,2017-08-28
+Reaction speed,"Demand 20% higher, noticed after 1 week",4,5482464.0,2017-09-04
+Reaction speed,"Demand 20% higher, noticed after 1 week",5,5693038.4,2017-09-11
+Reaction speed,"Demand 20% higher, noticed after 1 week",6,7235962.4,2017-09-18
+Reaction speed,"Demand 20% higher, noticed after 1 week",7,6471674.9,2017-09-25
+Reaction speed,"Demand 20% higher, noticed after 1 week",8,5944996.8,2017-10-02
+Reaction speed,"Demand 20% higher, noticed after 1 week",9,5597373.5,2017-10-09
+Reaction speed,"Demand 20% higher, noticed after 1 week",10,7207976.1,2017-10-16
+Reaction speed,"Demand 20% higher, noticed after 1 week",11,7449232.1,2017-10-23
+Reaction speed,"Demand 20% higher, noticed after 1 week",12,7349082.0,2017-10-30
+Reaction speed,"Demand 20% higher, noticed after 2 weeks",1,5249513.5,2017-08-14
+Reaction speed,"Demand 20% higher, noticed after 2 weeks",2,6741687.9,2017-08-21
+Reaction speed,"Demand 20% higher, noticed after 2 weeks",3,10443247.1,2017-08-28
+Reaction speed,"Demand 20% higher, noticed after 2 weeks",4,5413074.8,2017-09-04
+Reaction speed,"Demand 20% higher, noticed after 2 weeks",5,5555530.1,2017-09-11
+Reaction speed,"Demand 20% higher, noticed after 2 weeks",6,7032415.5,2017-09-18
+Reaction speed,"Demand 20% higher, noticed after 2 weeks",7,6484534.7,2017-09-25
+Reaction speed,"Demand 20% higher, noticed after 2 weeks",8,5949268.6,2017-10-02
+Reaction speed,"Demand 20% higher, noticed after 2 weeks",9,5605500.7,2017-10-09
+Reaction speed,"Demand 20% higher, noticed after 2 weeks",10,7208442.7,2017-10-16
+Reaction speed,"Demand 20% higher, noticed after 2 weeks",11,7448279.0,2017-10-23
+Reaction speed,"Demand 20% higher, noticed after 2 weeks",12,7348830.5,2017-10-30
+Reaction speed,"Demand 20% higher, noticed after 4 weeks",1,5249513.5,2017-08-14
+Reaction speed,"Demand 20% higher, noticed after 4 weeks",2,6741687.9,2017-08-21
+Reaction speed,"Demand 20% higher, noticed after 4 weeks",3,6171588.8,2017-08-28
+Reaction speed,"Demand 20% higher, noticed after 4 weeks",4,5475858.1,2017-09-04
+Reaction speed,"Demand 20% higher, noticed after 4 weeks",5,9624985.9,2017-09-11
+Reaction speed,"Demand 20% higher, noticed after 4 weeks",6,6796814.5,2017-09-18
+Reaction speed,"Demand 20% higher, noticed after 4 weeks",7,6104383.9,2017-09-25
+Reaction speed,"Demand 20% higher, noticed after 4 weeks",8,5821145.9,2017-10-02
+Reaction speed,"Demand 20% higher, noticed after 4 weeks",9,5634472.6,2017-10-09
+Reaction speed,"Demand 20% higher, noticed after 4 weeks",10,7208451.5,2017-10-16
+Reaction speed,"Demand 20% higher, noticed after 4 weeks",11,7452239.0,2017-10-23
+Reaction speed,"Demand 20% higher, noticed after 4 weeks",12,7347568.9,2017-10-30
+Reaction speed,"Demand 20% higher, noticed after 8 weeks",1,5249513.5,2017-08-14
+Reaction speed,"Demand 20% higher, noticed after 8 weeks",2,6741687.9,2017-08-21
+Reaction speed,"Demand 20% higher, noticed after 8 weeks",3,6171588.8,2017-08-28
+Reaction speed,"Demand 20% higher, noticed after 8 weeks",4,5475858.1,2017-09-04
+Reaction speed,"Demand 20% higher, noticed after 8 weeks",5,5491192.0,2017-09-11
+Reaction speed,"Demand 20% higher, noticed after 8 weeks",6,6630643.6,2017-09-18
+Reaction speed,"Demand 20% higher, noticed after 8 weeks",7,5947443.8,2017-09-25
+Reaction speed,"Demand 20% higher, noticed after 8 weeks",8,5525097.5,2017-10-02
+Reaction speed,"Demand 20% higher, noticed after 8 weeks",9,9417347.3,2017-10-09
+Reaction speed,"Demand 20% higher, noticed after 8 weeks",10,6799745.7,2017-10-16
+Reaction speed,"Demand 20% higher, noticed after 8 weeks",11,7093140.1,2017-10-23
+Reaction speed,"Demand 20% higher, noticed after 8 weeks",12,7222472.8,2017-10-30
+Reaction speed,"Demand 20% higher, not noticed",1,5249513.5,2017-08-14
+Reaction speed,"Demand 20% higher, not noticed",2,6741687.9,2017-08-21
+Reaction speed,"Demand 20% higher, not noticed",3,6171588.8,2017-08-28
+Reaction speed,"Demand 20% higher, not noticed",4,5475858.1,2017-09-04
+Reaction speed,"Demand 20% higher, not noticed",5,5491192.0,2017-09-11
+Reaction speed,"Demand 20% higher, not noticed",6,6630643.6,2017-09-18
+Reaction speed,"Demand 20% higher, not noticed",7,5947443.8,2017-09-25
+Reaction speed,"Demand 20% higher, not noticed",8,5525097.5,2017-10-02
+Reaction speed,"Demand 20% higher, not noticed",9,5338182.4,2017-10-09
+Reaction speed,"Demand 20% higher, not noticed",10,6585733.7,2017-10-16
+Reaction speed,"Demand 20% higher, not noticed",11,6774713.3,2017-10-23
+Reaction speed,"Demand 20% higher, not noticed",12,6685045.3,2017-10-30

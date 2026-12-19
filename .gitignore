@@ -1,0 +1,24 @@
+# Raw and derived data are large and can be rebuilt from the scripts
+data/raw_data/
+data/zip_file/
+data/interim/
+data/processed/
+*.duckdb
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+
+# Editor and OS
+.vscode/
+.DS_Store
+Thumbs.db
+.claude/
+.pbi/localSettings.json 
+.powerbi/demand_planning_model.SemanticModel/.pbi/cache.abf
+# Power BI local files
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

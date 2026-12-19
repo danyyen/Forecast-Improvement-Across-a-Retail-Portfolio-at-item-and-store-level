@@ -1,0 +1,8 @@
+file,what_it_holds,rows,columns,first_date,last_date,key,duplicate_rows,missing_cells,share_of_cells_missing
+train,Daily sales by store and item,125497040,6,2013-01-01,2017-08-15,"date, store_nbr, item_nbr",0,21657651,0.028762499099580358
+test,Promotion plan for the 16 days after the history,3370464,5,2017-08-16,2017-08-31,"date, store_nbr, item_nbr",0,0,0.0
+stores,Store details,54,5,,,store_nbr,0,0,0.0
+items,Item details,4100,4,,,item_nbr,0,0,0.0
+transactions,Customer transactions per store and day,83488,3,2013-01-01,2017-08-15,"date, store_nbr",0,0,0.0
+oil,Daily oil price,1218,2,2013-01-01,2017-08-31,date,0,43,0.017651888341543513
+holidays_events,Holidays and events,350,6,2012-03-02,2017-12-26,"date, type, locale, locale_name, description",0,0,0.0

@@ -1,0 +1,5 @@
+treatment,store_item_weeks,units,pct_of_units
+"Items missing from the data, blanked",1017872,7740925.497999998,0.7234385777263125
+"Store dark or opening week, blanked",160236,938668.0420000004,0.08772448119247135
+"One off spikes, capped",283,731397.5427000001,0.06835373860401002
+"Returns, kept apart from demand",7725,143199.23150000002,0.013382876297495275

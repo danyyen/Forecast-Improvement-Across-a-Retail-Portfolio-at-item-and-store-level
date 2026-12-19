@@ -1,0 +1,31 @@
+/// Scaled error (MASE) by kind of demand and method.
+table fact_forecast_scores_scaled
+	lineageTag: 16bde064-dc2e-44ba-b8a1-f0785838172a
+
+	column kind_of_demand
+		dataType: string
+		lineageTag: b7c85bf9-9e6f-42d5-be60-8aa86bbbaf10
+		sourceColumn: kind_of_demand
+
+	column method
+		dataType: string
+		lineageTag: b7472674-2f7c-423d-9ffc-e6d198c29cd1
+		sourceColumn: method
+
+	column scaled_error_mase
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: ce318ff5-64c5-41c1-aef0-9189f354ea10
+		summarizeBy: average
+		sourceColumn: scaled_error_mase
+
+	column cells_scored
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 89aad0ba-bce2-4abd-806f-68e109c8abc9
+		sourceColumn: cells_scored
+
+	partition fact_forecast_scores_scaled = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_forecast_scores_scaled.csv"), {{"kind_of_demand", type text}, {"method", type text}, {"scaled_error_mase", type number}, {"cells_scored", Int64.Type}}, "en-US") in T
+

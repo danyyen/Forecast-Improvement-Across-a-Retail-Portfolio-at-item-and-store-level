@@ -1,0 +1,71 @@
+/// Backtest error and lean for each item. Use the WAPE, Accuracy and Lean measures.
+table fact_item_accuracy
+	lineageTag: 35559170-f9f6-40c7-a71b-7140e14809b7
+
+	column item_nbr
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 43882b73-09b3-4460-a9b1-5551232655ec
+		summarizeBy: none
+		sourceColumn: item_nbr
+
+	column units_scored
+		dataType: double
+		formatString: #,##0
+		lineageTag: 93031690-d67a-45cb-b8b5-ed1a4a80d86c
+		sourceColumn: units_scored
+
+	column wape
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8882308e-5332-4650-9b1a-21b155ee29ab
+		summarizeBy: none
+		sourceColumn: wape
+
+	column bias
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c7fb01f0-1f6a-4797-9337-a86d23251eb3
+		summarizeBy: none
+		sourceColumn: bias
+
+	column forecast_dates_scored
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 0b6eccf7-7e8b-417d-b26c-ba5ca263feb5
+		sourceColumn: forecast_dates_scored
+
+	column dates_under_forecast
+		dataType: int64
+		formatString: #,##0
+		lineageTag: a3c4ec82-8009-4c19-a316-832e12ac4375
+		sourceColumn: dates_under_forecast
+
+	column dates_over_forecast
+		dataType: int64
+		formatString: #,##0
+		lineageTag: c2853ebf-4f19-4d1f-9375-ccad4bfe60da
+		sourceColumn: dates_over_forecast
+
+	column lean
+		dataType: string
+		lineageTag: f6ceead8-1c5b-4150-b92e-23cf179d4dae
+		sourceColumn: lean
+
+	column abs_error_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 7067cb79-219a-4fd0-809b-fbc7c8574e5f
+		sourceColumn: abs_error_units
+
+	column signed_error_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: fec183a4-d439-400f-a2c7-b3c2f75cb889
+		sourceColumn: signed_error_units
+
+	partition fact_item_accuracy = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_item_accuracy.csv"), {{"item_nbr", Int64.Type}, {"units_scored", type number}, {"wape", type number}, {"bias", type number}, {"forecast_dates_scored", Int64.Type}, {"dates_under_forecast", Int64.Type}, {"dates_over_forecast", Int64.Type}, {"lean", type text}, {"abs_error_units", type number}, {"signed_error_units", type number}}, "en-US") in T
+

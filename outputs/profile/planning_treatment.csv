@@ -1,0 +1,6 @@
+treatment,items,pct_of_items,pct_of_units,series,rule,what_happens
+Planner owned,393,9.739776951672862,18.667231728618983,19270,"A items whose demand swings, that are heavily promoted, or have a strong yearly season","Same model forecast. The planner owns the number, agrees promotions with the account and reviews it weekly."
+"Automated, exceptions reviewed",2299,56.97645600991326,74.33137783935285,102921,All other A and B items,"Model forecast runs. The planner sees only items the system flags, such as a forecast that keeps leaning one way."
+Fully automated,1087,26.939281288723667,4.8645373849808955,42855,"C items, the slow tail",Model forecast feeds replenishment untouched.
+New item watch,117,2.899628252788104,2.136853047047286,3491,Under 26 weeks on the range,"Flat average of recent weeks, marked low confidence. Reviewed weekly."
+Retire review,139,3.4448574969021064,0.0,6058,No store still sells it,No forecast. Reviewed for delisting.

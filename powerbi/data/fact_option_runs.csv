@@ -1,0 +1,15 @@
+ask,option,fill_rate_pct,lost_units,lost_units_pct_of_demand,safety_stock_units,average_stock_weeks_of_cover,units_ordered_12_weeks,orders_vs_run_rate_pct,first_4_weeks_orders_vs_run_rate_pct,peak_week,peak_week_orders_vs_run_rate_pct
+Service target,90% for every item,89.786,7017320.913,10.214,3990525.604,0.835,61364944.788,-12.67,-19.75,11,1.1
+Service target,95% for every item,92.404,5218842.803,7.596,6272485.437,1.095,65482765.349,-6.809,-9.472,11,5.999
+Service target,97% for every item,94.066,4076561.26,5.934,8336120.906,1.353,68773718.925,-2.126,-0.356,1,23.683
+Service target,98% for every item,95.193,3302321.546,4.807,10176934.023,1.596,71505279.419,1.761,7.772,1,54.722
+Service target,99% for every item,96.563,2361027.491,3.437,13288758.774,2.024,75835213.317,7.924,21.469,1,107.751
+Service target,99.5% for every item,97.578,1663810.214,2.422,17192332.696,2.58,80810876.145,15.005,38.448,1,174.411
+Supplier delivery,Late deliveries as simulated,92.404,5218842.803,7.596,6272485.437,1.095,65482765.349,-6.809,-9.472,11,5.999
+Supplier delivery,Late deliveries halved,94.044,4091634.437,5.956,6272485.437,1.137,66466894.251,-5.409,-8.948,11,7.649
+Supplier delivery,No late deliveries,95.895,2820286.296,4.105,6272485.437,1.175,67570217.703,-3.839,-8.417,11,9.651
+Reaction speed,"Demand 20% higher, noticed after 1 week",91.352,7129705.21,8.648,6272485.437,1.207,80908442.868,15.143,19.369,2,88.4
+Reaction speed,"Demand 20% higher, noticed after 2 weeks",90.838,7553677.73,9.162,6272485.437,1.161,80480325.225,14.534,18.892,3,78.346
+Reaction speed,"Demand 20% higher, noticed after 4 weeks",89.805,8405205.576,10.195,6272485.437,1.072,79628710.466,13.322,0.923,5,64.372
+Reaction speed,"Demand 20% higher, noticed after 8 weeks",87.603,10220226.587,12.397,6272485.437,0.895,77765731.08,10.671,0.923,9,60.826
+Reaction speed,"Demand 20% higher, not noticed",86.45,11171046.434,13.55,6272485.437,0.793,72616699.826,3.343,0.923,11,15.696

@@ -1,0 +1,77 @@
+/// Fill rate and stock for each scenario. One row per scenario, select one. Simulated.
+table fact_scenarios
+	lineageTag: 62dfe07e-8715-4994-b8b5-a8a67eeaa646
+
+	column kind
+		dataType: string
+		lineageTag: ebb05055-bfa5-4b81-a3e1-43ab525c91bb
+		sourceColumn: kind
+
+	column scenario
+		dataType: string
+		lineageTag: aa38f442-ad34-4159-8d8c-ef76e0476cf0
+		sourceColumn: scenario
+
+	column fill_rate_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: c85b5ea4-e83d-4303-ba50-26c4471b6f4d
+		summarizeBy: average
+		sourceColumn: fill_rate_pct
+
+	column lost_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 98b83842-547d-435c-9173-bfda87d43d15
+		sourceColumn: lost_units
+
+	column lost_units_pct_of_demand
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 68666ed4-38b7-405d-bf40-6d648e15245d
+		summarizeBy: average
+		sourceColumn: lost_units_pct_of_demand
+
+	column items_with_a_stockout_week_over_20pct
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e69c7e81-3acc-425e-abd0-a96030618c08
+		sourceColumn: items_with_a_stockout_week_over_20pct
+
+	column share_of_items_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 5f33a29b-d14b-4a15-9633-735fda13f3bb
+		summarizeBy: average
+		sourceColumn: share_of_items_pct
+
+	column average_chance_of_a_stockout_in_a_week_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 0f2fc0b5-a9e6-4e44-80fc-8edb24fdcac1
+		summarizeBy: average
+		sourceColumn: average_chance_of_a_stockout_in_a_week_pct
+
+	column units_ordered_12_weeks
+		dataType: double
+		formatString: #,##0
+		lineageTag: 0223d925-4227-4b9a-b806-ce895b657acb
+		sourceColumn: units_ordered_12_weeks
+
+	column average_stock_weeks_of_cover
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: ffe1542a-85f3-4952-94d6-00385b33c5ba
+		summarizeBy: average
+		sourceColumn: average_stock_weeks_of_cover
+
+	column safety_stock_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 6d3d22cb-0014-4ada-bfcd-ef4480446982
+		sourceColumn: safety_stock_units
+
+	partition fact_scenarios = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_scenarios.csv"), {{"kind", type text}, {"scenario", type text}, {"fill_rate_pct", type number}, {"lost_units", type number}, {"lost_units_pct_of_demand", type number}, {"items_with_a_stockout_week_over_20pct", Int64.Type}, {"share_of_items_pct", type number}, {"average_chance_of_a_stockout_in_a_week_pct", type number}, {"units_ordered_12_weeks", type number}, {"average_stock_weeks_of_cover", type number}, {"safety_stock_units", type number}}, "en-US") in T
+

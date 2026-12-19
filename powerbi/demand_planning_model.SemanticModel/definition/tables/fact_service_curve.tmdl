@@ -1,0 +1,71 @@
+/// Service target against stock held. Simulated.
+table fact_service_curve
+	lineageTag: da0f4900-9e82-4a51-b7e0-17e943c9d382
+
+	column policy
+		dataType: string
+		lineageTag: 3595be08-27b6-40f6-a04c-ecf248e7f6f1
+		sourceColumn: policy
+
+	column target
+		dataType: double
+		formatString: 0.0%
+		lineageTag: d6fb9244-fea9-4e71-be20-10aac41b21c7
+		summarizeBy: none
+		sourceColumn: target
+
+	column windows
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 1999b376-0ae8-4178-bb1d-34a77ea414bb
+		sourceColumn: windows
+
+	column cycle_service
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 931357d0-5755-406c-a4cb-6a30d3f58a7b
+		summarizeBy: average
+		sourceColumn: cycle_service
+
+	column fill_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a74d9574-dc8b-4dee-8378-1572f9ca629f
+		summarizeBy: average
+		sourceColumn: fill_rate
+
+	column cover_weeks
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 60fd0ba8-ebae-4b79-a645-46782b624a84
+		summarizeBy: average
+		sourceColumn: cover_weeks
+
+	column safety_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 1f6e63c6-7da5-4615-902b-74b4955b3aff
+		sourceColumn: safety_units
+
+	column demand_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 1d787048-2f6a-48b1-bbc2-fc9899449965
+		sourceColumn: demand_units
+
+	/// Short policy name for chart axes. Tiered means A items 98%, B items 95%, C items 90%.
+	column policy_label =
+			IF (
+			    ISBLANK ( fact_service_curve[target] ),
+			    "Tiered",
+			    IF ( MOD ( ROUND ( fact_service_curve[target] * 1000, 0 ), 10 ) = 0, FORMAT ( fact_service_curve[target], "0%" ), FORMAT ( fact_service_curve[target], "0.0%" ) )
+			)
+		dataType: string
+		lineageTag: 0995ab28-c675-40fb-bef6-923e1dab1144
+		summarizeBy: none
+		sortByColumn: safety_units
+
+	partition fact_service_curve = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_service_curve.csv"), {{"policy", type text}, {"target", type number}, {"windows", Int64.Type}, {"cycle_service", type number}, {"fill_rate", type number}, {"cover_weeks", type number}, {"safety_units", type number}, {"demand_units", type number}}, "en-US") in T
+

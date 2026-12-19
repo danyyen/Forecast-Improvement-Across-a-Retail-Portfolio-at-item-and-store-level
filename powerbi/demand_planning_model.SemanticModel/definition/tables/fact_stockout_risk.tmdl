@@ -1,0 +1,88 @@
+/// Stockout risk and safety stock by item over 12 weeks. Simulated.
+table fact_stockout_risk
+	lineageTag: b5d41cf1-5e6b-43fa-a241-526e7c624adb
+
+	column item_nbr
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 047825aa-f85a-404a-bfbc-d6c853fffa54
+		summarizeBy: none
+		sourceColumn: item_nbr
+
+	column sim_lead_time_weeks
+		dataType: int64
+		formatString: 0
+		lineageTag: da04b917-df29-4988-847b-450823d0ad55
+		summarizeBy: none
+		sourceColumn: sim_lead_time_weeks
+
+	column promotion_known
+		dataType: boolean
+		lineageTag: 1cafa5e0-3731-4099-b66e-b0564fa37788
+		sourceColumn: promotion_known
+
+	column sim_start_cover_weeks
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 81890204-00ca-4f9c-bf55-057551c1025f
+		summarizeBy: average
+		sourceColumn: sim_start_cover_weeks
+
+	column forecast_12_weeks
+		dataType: double
+		formatString: #,##0
+		lineageTag: a6a00ce7-a9c9-4695-9243-8139f413b997
+		sourceColumn: forecast_12_weeks
+
+	column chance_of_any_stockout
+		dataType: double
+		formatString: 0.0%
+		lineageTag: dec899c1-20b8-4a49-85b7-86bc922c24a1
+		summarizeBy: average
+		sourceColumn: chance_of_any_stockout
+
+	column worst_week_chance
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 81f80b32-da40-47f9-a67e-80e656dfb972
+		summarizeBy: average
+		sourceColumn: worst_week_chance
+
+	column worst_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 56c55ef4-62eb-4d00-87ee-bd993ca0a042
+		summarizeBy: none
+		sourceColumn: worst_week
+
+	column expected_lost_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 7271ca16-46b4-4567-a2eb-fc39f1dd0272
+		sourceColumn: expected_lost_units
+
+	column lost_units_pct_of_demand
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 013cee06-b50d-4f5e-a317-f57a8d86a9c9
+		summarizeBy: average
+		sourceColumn: lost_units_pct_of_demand
+
+	column safety_stock_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: 5232d0fa-e2a3-42c5-82b0-2a214cb7eac1
+		sourceColumn: safety_stock_units
+
+	column planner_queue_rank
+		dataType: double
+		formatString: 0
+		lineageTag: 51381e62-4448-4b3c-acf7-42f9c2840126
+		summarizeBy: none
+		sourceColumn: planner_queue_rank
+
+	partition fact_stockout_risk = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_stockout_risk.csv"), {{"item_nbr", Int64.Type}, {"sim_lead_time_weeks", Int64.Type}, {"promotion_known", type logical}, {"sim_start_cover_weeks", type number}, {"forecast_12_weeks", type number}, {"chance_of_any_stockout", type number}, {"worst_week_chance", type number}, {"worst_week", Int64.Type}, {"expected_lost_units", type number}, {"lost_units_pct_of_demand", type number}, {"safety_stock_units", type number}, {"planner_queue_rank", type number}}, "en-US") in T
+

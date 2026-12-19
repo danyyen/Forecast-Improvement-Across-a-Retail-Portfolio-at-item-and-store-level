@@ -1,0 +1,29 @@
+name: Release
+
+# Pushing a tag such as v1.0.0 packages the Power BI project, the written reports and the deck
+# and attaches them to a GitHub release, so a reader can download a finished version.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check before packaging
+        run: python .github/scripts/check_repo.py
+      - name: Build the release files
+        run: |
+          mkdir dist
+          zip -r dist/power-bi-project.zip powerbi -x "powerbi/report_generator/*"
+          zip -r dist/reports-and-docs.zip reports docs README.md PROJECT_MAP.md
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true

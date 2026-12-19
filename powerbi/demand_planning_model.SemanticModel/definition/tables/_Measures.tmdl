@@ -1,0 +1,659 @@
+/// Holds every report measure. No data.
+table _Measures
+	lineageTag: 77a1a2b9-1ca6-4610-960a-4b4f7e5ca1ee
+
+	/// Forecast units for the selected items and weeks. All 12 forecast weeks: 67.6 million.
+	measure 'Forecast Units' = SUM ( fact_forecast[forecast] )
+		formatString: #,##0
+		displayFolder: 1 Demand and forecast
+		lineageTag: 2089f7a0-0bc5-401c-bdcf-4b18b4157ac4
+
+	/// Low end of the planning range (10th percentile of past misses), summed over the selection. Sums of item ranges are wider than a range on the total, so use with care.
+	measure 'Forecast Low' = SUM ( fact_forecast[low] )
+		formatString: #,##0
+		displayFolder: 1 Demand and forecast
+		lineageTag: 2a08c0dc-b24c-4b7c-9466-0523a1e4684b
+
+	/// High end of the planning range (90th percentile of past misses), summed over the selection.
+	measure 'Forecast High' = SUM ( fact_forecast[high] )
+		formatString: #,##0
+		displayFolder: 1 Demand and forecast
+		lineageTag: 5cd50aca-fa5d-43e7-9f52-14455c63293f
+
+	/// Units sold by category and week. Covers every store of the items, so it runs above the run rate. Blank when an item is chosen, because history is held by family.
+	measure 'Actual Units' = IF ( NOT ISFILTERED ( dim_item ), SUM ( fact_history_family_week[units] ) )
+		formatString: #,##0
+		displayFolder: 1 Demand and forecast
+		lineageTag: 3fb2dc61-ad2c-40fe-b3e8-69bf312e72ef
+
+	/// Weighted absolute percentage error from the backtest: total absolute miss divided by total units scored. Lower is better. Overall: 21.1%.
+	measure WAPE = DIVIDE ( SUM ( fact_item_accuracy[abs_error_units] ), SUM ( fact_item_accuracy[units_scored] ) )
+		formatString: 0.0%
+		displayFolder: 1 Demand and forecast
+		lineageTag: ba5c15e1-eb9a-4a9e-ba5a-55e31dc9d3ce
+
+	/// One minus WAPE. Blank where the backtest has no rows, so an unscored family does not read 100%. Overall: 78.9%.
+	measure Accuracy = IF ( ISBLANK ( [WAPE] ), BLANK (), 1 - [WAPE] )
+		formatString: 0.0%
+		displayFolder: 1 Demand and forecast
+		lineageTag: 0858ca6f-545c-4e2f-906d-0b19f390530b
+
+	/// Net bias from the backtest. Negative means the forecast sat below what sold. Overall: -3.2%.
+	measure Lean = DIVIDE ( SUM ( fact_item_accuracy[signed_error_units] ), SUM ( fact_item_accuracy[units_scored] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Demand and forecast
+		lineageTag: a0bfacdc-3764-4e41-aabb-06bf88ebfa95
+
+	/// Items whose forecast was low in most backtest dates. Zero where items were scored and none lean low, blank where nothing was scored. Overall: 120.
+	measure 'Items Leaning Low' =
+			IF (
+			    COUNTROWS ( fact_item_accuracy ) = 0,
+			    BLANK (),
+			    CALCULATE ( COUNTROWS ( fact_item_accuracy ), fact_item_accuracy[lean] = "consistently low" ) + 0
+			)
+		formatString: #,##0
+		displayFolder: 1 Demand and forecast
+		lineageTag: c5c04237-f28e-4b35-affb-f2137aca5f19
+
+	/// Average weekly units over the recent run, on the shelves the forecast covers. About 5.86 million.
+	measure 'Run Rate per Week' = AVERAGE ( fact_supply_by_week[run_rate_units] )
+		formatString: #,##0
+		displayFolder: 2 Supply vs run rate
+		lineageTag: a9c77649-f262-43ad-9e40-2856f8dcc043
+
+	/// Forecast plan against the recent run rate. Overall: -3.8%.
+	measure 'Plan vs Run Rate %' = DIVIDE ( SUM ( fact_supply_by_week[forecast_units] ), SUM ( fact_supply_by_week[run_rate_units] ) ) - 1
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Supply vs run rate
+		lineageTag: b4afa75e-ef72-48a8-82f8-d49aed901e30
+
+	/// Simulated orders against the recent run rate. Overall: -6.8%.
+	measure 'Orders vs Run Rate %' = DIVIDE ( SUM ( fact_supply_by_week[orders_units] ), SUM ( fact_supply_by_week[run_rate_units] ) ) - 1
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Supply vs run rate
+		lineageTag: 8a53dc90-6d3b-4c0d-a3ec-9d03b5c6fbaf
+
+	/// Planned shipment units over the 12 weeks. Overall: 65.5 million. Simulated.
+	measure 'Planned Shipments' = SUM ( fact_shipment_plan[planned_shipment_units] )
+		formatString: #,##0
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: 072717e6-9bc9-4357-a405-ad698f404e75
+
+	/// Expected stock at week end, summed over the selected weeks and items. Simulated.
+	measure 'Expected Stock' = SUM ( fact_shipment_plan[expected_stock_at_week_end] )
+		formatString: #,##0
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: 5d0c3422-5bd2-4b38-9b68-b053a4ec30bd
+
+	/// Units expected to go unsold because of stockouts over 12 weeks. Overall: 5.22 million. Simulated.
+	measure 'Expected Lost Units' = SUM ( fact_stockout_risk[expected_lost_units] )
+		formatString: #,##0
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: 98c27273-fa13-44c3-a604-56b13d95d9db
+
+	/// Safety stock to hold at the 95% service target. Overall: 6.27 million. Simulated.
+	measure 'Safety Stock Units' = SUM ( fact_stockout_risk[safety_stock_units] )
+		formatString: #,##0
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: b8f3003d-7749-4a3a-9d30-7339da20302e
+
+	/// Expected lost units divided by the 12 week forecast of the same items. Overall: 7.7%. The reports quote 7.6%, which divides by simulated demand: use Lost Share % for that figure.
+	measure 'Lost Share of Forecast' = DIVIDE ( [Expected Lost Units], SUM ( fact_stockout_risk[forecast_12_weeks] ) )
+		formatString: 0.0%
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: 38b502d8-1ef1-4635-bb21-3e572b02ba04
+
+	/// Average weekly end stock divided by average weekly forecast, in weeks.
+	measure 'Weeks of Cover' = DIVIDE ( [Expected Stock], [Forecast Units] )
+		formatString: 0.0
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: d4af7044-0fa4-4fc0-ae67-a675f724f313
+
+	/// Average chance of a stockout in a week, across the selected items and weeks. Simulated.
+	measure 'Average Stockout Chance' = AVERAGE ( fact_shipment_plan[chance_of_stockout] )
+		formatString: 0.0%
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: 54832279-5e6d-46fd-8822-b63736ae04b1
+
+	/// Rank of an item by expected lost units, 1 is the largest. Use with an item level table.
+	measure 'Lost Units Rank' = RANKX ( ALL ( dim_item[item_nbr] ), [Expected Lost Units], , DESC )
+		formatString: 0
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: 77b1f807-d073-4ac4-b86d-3c2df8eca951
+
+	/// Fill rate for one selected scenario (blank if none or several are selected). Base case: 92.4.
+	measure 'Fill Rate %' = IF ( COUNTROWS ( fact_scenarios ) = 1, AVERAGE ( fact_scenarios[fill_rate_pct] ) )
+		formatString: 0.0"%"
+		displayFolder: 4 Scenarios and asks
+		lineageTag: 344b3e04-c5ac-437f-9be2-97c4ad2399e3
+
+	/// Lost units as a share of simulated demand for one selected scenario. Base case: 7.6. This is the figure quoted in the reports.
+	measure 'Lost Share %' = IF ( COUNTROWS ( fact_scenarios ) = 1, AVERAGE ( fact_scenarios[lost_units_pct_of_demand] ) )
+		formatString: 0.0"%"
+		displayFolder: 4 Scenarios and asks
+		lineageTag: 3f1865fe-860c-49a8-96bc-83f4bca940a0
+
+	/// Lost share for one selected ask and option (blank otherwise).
+	measure 'Option Lost Share %' = IF ( COUNTROWS ( fact_asks ) = 1, AVERAGE ( fact_asks[lost_units_pct_of_demand] ) )
+		formatString: 0.0"%"
+		displayFolder: 4 Scenarios and asks
+		lineageTag: 1ce88983-e5c1-4f25-8ed0-9d2eaa8efcb9
+
+	/// Safety stock for one selected ask and option (blank otherwise).
+	measure 'Option Safety Stock' = IF ( COUNTROWS ( fact_asks ) = 1, AVERAGE ( fact_asks[safety_stock_units] ) )
+		formatString: #,##0
+		displayFolder: 4 Scenarios and asks
+		lineageTag: b8d8c079-4d5e-4ab8-8471-1a9ae91e5636
+
+	/// Extra order units over 12 weeks for one selected ask and option (blank otherwise).
+	measure 'Option Extra Orders' = IF ( COUNTROWS ( fact_asks ) = 1, AVERAGE ( fact_asks[extra_orders_12_weeks] ) )
+		formatString: #,##0
+		displayFolder: 4 Scenarios and asks
+		lineageTag: 0c302687-64ad-43ca-b54b-db9e8f9520b4
+
+	/// Extra orders of one option, in weeks of the recent run rate. The 99% option reads 1.8.
+	measure 'Extra Orders in Weeks of Supply' = DIVIDE ( [Option Extra Orders], [Run Rate per Week] )
+		formatString: 0.0
+		displayFolder: 4 Scenarios and asks
+		lineageTag: 64aa20a0-020d-4f66-8e8c-be5649d0ec4a
+
+	/// Units at stake across the planner queue items in the selection.
+	measure 'Queue Units at Stake' = SUM ( fact_planner_queue[units_at_stake] )
+		formatString: #,##0
+		displayFolder: 4 Scenarios and asks
+		lineageTag: 722b2f17-8c4c-4a08-8106-b0b462388247
+
+	/// Simulated. Units expected to go unmet each week, from the shipment plan. Sums to the same total as Expected Lost Units, so use this one on any chart by week.
+	measure 'Expected Lost Units by Week' = SUM(fact_shipment_plan[expected_lost_units])
+		formatString: #,##0
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: 684bf3a9-8b82-4e60-95fb-f5f8afbe708e
+
+	/// Forecast for the selected weeks against the recent weekly run rate times the number of weeks. Follows the family filter. Blank when an item is chosen. All families: about -3.8%.
+	measure 'Forecast vs Run Rate %' =
+			VAR Rr = [Run Rate View]
+			VAR Weeks = DISTINCTCOUNT ( fact_forecast[week_start] )
+			RETURN IF ( NOT ISBLANK ( Rr ), DIVIDE ( [Forecast Units], Rr * Weeks ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 Demand and forecast
+		lineageTag: 033a1b0e-c488-40d6-8ba4-1ea7e19098cc
+
+	/// Run rate line for charts. Follows the family filter and goes blank when an item is chosen.
+	measure 'Run Rate Reference' = [Run Rate View]
+		formatString: #,##0
+		displayFolder: 2 Supply vs run rate
+		lineageTag: bcbe3196-aba4-47e4-bebb-6f455cfe9417
+
+	/// Page 1 headline. Changes with the filters.
+	measure 'Text Forecast Headline' =
+			VAR Wks = DISTINCTCOUNT ( fact_forecast[week_start] )
+			VAR Ly = [Forecast vs Last Year %]
+			VAR Rr = [Forecast vs Run Rate %]
+			VAR LyText = IF ( ISBLANK ( Ly ), "", FORMAT ( ABS ( Ly ), "0.0%" ) & IF ( Ly < 0, " below", " above" ) & " last year" )
+			VAR RrText = IF ( ISBLANK ( Rr ), "", FORMAT ( ABS ( Rr ), "0.0%" ) & IF ( Rr < 0, " below", " above" ) & " the recent run rate" )
+			VAR Tail = IF ( LyText = "" && RrText = "", "", ", " & LyText & IF ( LyText <> "" && RrText <> "", " and ", "" ) & RrText )
+			RETURN "Next " & Wks & " weeks: " & FORMAT ( [Forecast Units] / 1000000, "0.0" ) & "M units expected" & Tail
+		displayFolder: 9 Page text
+		lineageTag: 7e98015e-af2b-43f2-8548-454818f6d4cf
+
+	/// Page 1 subtitle. Changes with the filters.
+	measure 'Text Forecast Subtitle' = "Weeks starting " & FORMAT ( MIN ( fact_forecast[week_start] ), "d mmm" ) & " to " & FORMAT ( MAX ( fact_forecast[week_start] ), "d mmm yyyy" ) & ". Sell out at the key account chain, " & FORMAT ( DISTINCTCOUNT ( fact_forecast[item_nbr] ), "#,##0" ) & " items."
+		displayFolder: 9 Page text
+		lineageTag: fa8df60b-ad18-47ff-910d-c539994630e5
+
+	/// Caption under the forecast card.
+	measure 'Text Sub Forecast' =
+			VAR Vs = [Forecast vs Run Rate %]
+			RETURN IF ( ISBLANK ( Vs ), "Run rate is held for the whole account only", FORMAT ( Vs, "+0.0%;-0.0%" ) & " vs recent run rate" )
+		displayFolder: 9 Page text
+		lineageTag: 2ecf463d-1266-433c-ba4f-5f215c1c2ee9
+
+	/// Caption under the accuracy card.
+	measure 'Text Sub Accuracy' = "Tested on " & FORMAT ( [Backtest Coverage], "0%" ) & " of forecast units"
+		displayFolder: 9 Page text
+		lineageTag: fa437c4a-955a-4d27-b5ca-01df995a19a6
+
+	/// Caption under the lean card.
+	measure 'Text Sub Lean' = IF ( [Lean] < 0, "Forecast sits below what sold", "Forecast sits above what sold" )
+		displayFolder: 9 Page text
+		lineageTag: 997bf05b-b986-4a2a-80c3-40ad59c79cb8
+
+	/// Caption under the items leaning low card.
+	measure 'Text Sub Leaning Low' = "of " & FORMAT ( COUNTROWS ( fact_item_accuracy ), "#,##0" ) & " items scored"
+		displayFolder: 9 Page text
+		lineageTag: fb03d24b-7716-4184-87cb-c14bc2e28f14
+
+	/// Backtest accuracy of the model by weeks ahead. Pick one level with a filter, otherwise levels are averaged together.
+	measure 'Horizon Accuracy Model' = AVERAGE ( fact_forecast_accuracy_by_horizon[accuracy_model] )
+		formatString: 0.0%
+		displayFolder: 1 Demand and forecast
+		lineageTag: 184fad35-dd53-4adc-990b-fb0b1fed2392
+
+	/// Backtest accuracy of the simple benchmark by weeks ahead. Pick one level with a filter.
+	measure 'Horizon Accuracy Benchmark' = AVERAGE ( fact_forecast_accuracy_by_horizon[accuracy_benchmark] )
+		formatString: 0.0%
+		displayFolder: 1 Demand and forecast
+		lineageTag: b0d75c5b-4136-48a4-bb60-100f5d795104
+
+	/// 1 for the last 52 weeks of history and every forecast week. Used as a visual filter on the weekly chart so the window moves when new data loads.
+	measure 'In Trend Window' =
+			VAR LastHistory = CALCULATE ( MAX ( dim_week[week_start] ), ALL ( dim_week ), dim_week[period_type] = "History" )
+			VAR ThisWeek = MAX ( dim_week[week_start] )
+			RETURN IF ( ThisWeek >= LastHistory - 357, 1 )
+		formatString: 0
+		displayFolder: 9 Page text
+		lineageTag: 5d0a0c1e-7b4e-4f43-9d55-2f4f5f1d9a31
+
+	/// Full backtest accuracy for the weeks ahead and items in view. One minus abs error over units. Over all weeks and items: 78.9%.
+	measure 'Accuracy by Weeks Ahead' =
+			VAR U = SUM ( fact_item_horizon_accuracy[units_scored] )
+			RETURN IF ( U > 0, 1 - DIVIDE ( SUM ( fact_item_horizon_accuracy[abs_error_units] ), U ) )
+		formatString: 0.0%
+		displayFolder: 1 Demand and forecast
+		lineageTag: 6207b06b-0194-4255-ae07-378bda95f3f7
+
+	/// Chart subtitle. Benchmark gain on the evaluation sample, which is the only place the benchmark was scored.
+	measure 'Text Benchmark Note' =
+			VAR M = CALCULATE ( AVERAGE ( fact_forecast_accuracy_by_horizon[accuracy_model] ), fact_forecast_accuracy_by_horizon[level] = "One item across the account", fact_forecast_accuracy_by_horizon[weeks_ahead] = "all 12" )
+			VAR B = CALCULATE ( AVERAGE ( fact_forecast_accuracy_by_horizon[accuracy_benchmark] ), fact_forecast_accuracy_by_horizon[level] = "One item across the account", fact_forecast_accuracy_by_horizon[weeks_ahead] = "all 12" )
+			RETURN "Beats a simple benchmark by " & FORMAT ( ( M - B ) * 100, "0.0" ) & " points (sample: " & FORMAT ( M, "0.0%" ) & " against " & FORMAT ( B, "0.0%" ) & ")"
+		displayFolder: 9 Page text
+		lineageTag: d7c233b9-403a-4fe6-ba17-23b773c67961
+
+	/// Backtest lean of the selected item as words.
+	measure 'Item Lean Label' = SELECTEDVALUE ( fact_item_accuracy[lean], "not scored in the backtest" )
+		displayFolder: 9 Page text
+		lineageTag: 1bcf7bc8-99c2-48a8-8a02-d72dd545c7af
+
+	/// Title of the item detail page.
+	measure 'Text Item Headline' =
+			IF (
+			    HASONEVALUE ( dim_item[item_nbr] ),
+			    "Item " & SELECTEDVALUE ( dim_item[item_nbr] ) & ", " & SELECTEDVALUE ( dim_item[family], "" ),
+			    "Right click an item in the page 1 table and choose Drillthrough, Item detail"
+			)
+		displayFolder: 9 Page text
+		lineageTag: 4e9a7b98-3963-4da3-9c41-c4b3c08cd083
+
+	/// Subtitle of the item detail page.
+	measure 'Text Item Subtitle' =
+			IF (
+			    HASONEVALUE ( dim_item[item_nbr] ),
+			    "Forecast " & FORMAT ( [Forecast Units], "#,##0" ) & " units over " & DISTINCTCOUNT ( fact_forecast[week_start] ) & " weeks, range " & FORMAT ( [Forecast Low], "#,##0" ) & " to " & FORMAT ( [Forecast High], "#,##0" ) & ". Lead time group: " & SELECTEDVALUE ( dim_item[lead_group], "n/a" ) & ". Backtest: " & [Item Lean Label] & ".",
+			    ""
+			)
+		displayFolder: 9 Page text
+		lineageTag: 8328af4e-9835-42d7-b9d7-989059277f55
+
+	/// Actual units in the same weeks one year earlier (364 days back), for the forecast weeks only. The same items in every store (60.9M units here). Growth against it includes new items with no sales last year, and reads about 2.7 points below a same shelves comparison.
+	measure 'Last Year Units' =
+			IF (
+			    ISFILTERED ( dim_item ),
+			    BLANK (),
+			    VAR Ws = CALCULATETABLE ( VALUES ( dim_week[week_start] ), dim_week[period_type] = "Forecast" )
+			    VAR Shifted = SELECTCOLUMNS ( Ws, "w", dim_week[week_start] - 364 )
+			    RETURN CALCULATE ( [Actual Units], REMOVEFILTERS ( dim_week ), TREATAS ( Shifted, dim_week[week_start] ) )
+			)
+		formatString: #,##0
+		displayFolder: 1 Demand and forecast
+		lineageTag: 0c7cda99-088e-4de2-9d73-87bc6fee6cdc
+
+	/// Forecast against the same weeks last year. Last year is the same items in every store. All 12 weeks: about +10.9%. On the same item and store shelves it would be +13.6%, and against every item sold last year, including items no longer forecast, +5.7%.
+	measure 'Forecast vs Last Year %' =
+			VAR Ly = [Last Year Units]
+			RETURN IF ( NOT ISBLANK ( Ly ), DIVIDE ( [Forecast Units], Ly ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 Demand and forecast
+		lineageTag: efaf6fc4-b3b2-4ba5-a9b9-4c7dedb147e0
+
+	/// Weekly run rate that follows the family filter, from the family run rates. Blank when an item is chosen, because run rate is held by family. All families: 5,855,627.
+	measure 'Run Rate View' =
+			IF (
+			    ISFILTERED ( dim_item ),
+			    BLANK (),
+			    SUMX ( VALUES ( dim_family[family] ), CALCULATE ( AVERAGE ( fact_supply_by_family_week[run_rate_units] ) ) )
+			)
+		formatString: #,##0
+		displayFolder: 2 Supply vs run rate
+		lineageTag: de50132d-5f24-4ded-a208-f4df90feaff8
+
+	/// Caption under the last year card.
+	measure 'Text Sub Last Year' = IF ( ISBLANK ( [Forecast vs Last Year %] ), "No last year weeks to compare", FORMAT ( [Last Year Units] / 1000000, "0.0" ) & "M units, same items" )
+		displayFolder: 9 Page text
+		lineageTag: 483d3706-e937-4f45-92b6-54b142c2eda3
+
+	/// ABC class of the selected item in words.
+	measure 'Item Value Class' = SWITCH ( SELECTEDVALUE ( dim_item[abc] ), "A", "A, top 80% of units", "B", "B, next 15% of units", "C", "C, last 5% of units", "Not classed" )
+		displayFolder: 9 Page text
+		lineageTag: 8b2ba9cd-a3ec-4136-aac6-d8550be9843b
+
+	/// XYZ class of the selected item in words.
+	measure 'Item Sales Pattern' = SWITCH ( SELECTEDVALUE ( dim_item[xyz] ), "X", "X, steady", "Y", "Y, variable", "Z", "Z, erratic", "Not classed" )
+		displayFolder: 9 Page text
+		lineageTag: 67db8a59-94fe-431f-94b9-4a73051de199
+
+	/// Seasonality class of the selected item in words.
+	measure 'Item Seasonality' = SWITCH ( SELECTEDVALUE ( dim_item[seasonal_class] ), "strong", "Strong", "some", "Some", "none", "None", "unknown", "Too little history", "Not classed" )
+		displayFolder: 9 Page text
+		lineageTag: 816dd182-10cf-461d-a5f3-ee5463435203
+
+	/// Promotion class of the selected item in words.
+	measure 'Item Promotion Intensity' = SWITCH ( SELECTEDVALUE ( dim_item[promo_class] ), "heavy", "Heavy", "moderate", "Moderate", "light", "Light", "none", "None", "Not classed" )
+		displayFolder: 9 Page text
+		lineageTag: a62c33c5-8734-4a85-af30-bf068d5e77ad
+
+	/// Planning treatment of the selected item.
+	measure 'Item Treatment' = SELECTEDVALUE ( dim_item[treatment], "Not classed" )
+		displayFolder: 9 Page text
+		lineageTag: f0001026-4c6b-49a5-ac8b-c67faa1b87a3
+
+	/// Simulated. Share of forecast demand the stock plan still serves: one minus expected lost units over forecast. Use by family, category or item, not by week, because expected lost units are held per item. All items: 92.3%.
+	measure 'Planned Fill Rate' =
+			VAR Fc = [Forecast Units]
+			RETURN IF ( Fc > 0, 1 - DIVIDE ( [Expected Lost Units], Fc ) )
+		formatString: 0.0%
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: e2a4597b-3b97-4b10-ab42-3f73965411a8
+
+	/// Caption under the fill rate card.
+	measure 'Text Sub Fill Rate' = FORMAT ( [Expected Lost Units] / 1000000, "0.0" ) & "M units lost (simulated)"
+		displayFolder: 9 Page text
+		lineageTag: 10d2ae1b-c1f0-49c4-8b78-747bc4a54b18
+
+	/// Items with a forecast in the current selection. All: 3,859.
+	measure 'Items in View' = DISTINCTCOUNT ( fact_forecast[item_nbr] )
+		formatString: #,##0
+		displayFolder: 1 Demand and forecast
+		lineageTag: 01f1ee48-b024-45ef-92a0-00d01d5bec87
+
+	/// Units that sold in the 12 weeks after each past forecast date, for the items in view.
+	measure 'Backtest Actual' = SUM ( fact_backtest_by_cycle[actual_units] )
+		formatString: #,##0
+		displayFolder: 1 Demand and forecast
+		lineageTag: 8cee2669-5a8d-4304-b4cc-916b579c1324
+
+	/// Units forecast for the same 12 weeks, made on each past forecast date.
+	measure 'Backtest Forecast' = SUM ( fact_backtest_by_cycle[forecast_units] )
+		formatString: #,##0
+		displayFolder: 1 Demand and forecast
+		lineageTag: af0c0b5a-b2f1-451c-8312-34bc65a57a9a
+
+	/// Forecast minus actual over actual, by forecast date. Negative means the forecast ran low.
+	measure 'Backtest Bias %' = DIVIDE ( [Backtest Forecast] - [Backtest Actual], [Backtest Actual] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 Demand and forecast
+		lineageTag: b6d68ddd-083e-419b-b04c-ff349bca5b83
+
+	/// One minus absolute error over actual, by forecast date.
+	measure 'Backtest Accuracy by Date' =
+			VAR A = [Backtest Actual]
+			RETURN IF ( A > 0, 1 - DIVIDE ( SUM ( fact_backtest_by_cycle[abs_error_units] ), A ) )
+		formatString: 0.0%
+		displayFolder: 1 Demand and forecast
+		lineageTag: f0eb3e01-635d-4500-86cd-f5fd84a6b666
+
+	/// Chart subtitle: how often the forecast ran low or high across the past forecast dates.
+	measure 'Text Backtest Note' =
+			VAR T = ADDCOLUMNS ( VALUES ( fact_backtest_by_cycle[forecast_date] ), "b", [Backtest Bias %] )
+			VAR N = COUNTROWS ( FILTER ( T, NOT ISBLANK ( [b] ) ) )
+			VAR Low = COUNTROWS ( FILTER ( T, [b] < 0 ) )
+			VAR High = COUNTROWS ( FILTER ( T, [b] > 0 ) )
+			VAR Overall = [Backtest Bias %]
+			RETURN IF ( N = 0, "", IF ( Low >= High, "Forecast ran below actual at " & Low & " of " & N & " forecast dates, " & FORMAT ( ABS ( Overall ), "0.0%" ) & " low overall", "Forecast ran above actual at " & High & " of " & N & " forecast dates, " & FORMAT ( ABS ( Overall ), "0.0%" ) & " high overall" ) )
+		displayFolder: 9 Page text
+		lineageTag: e94edc07-180d-4b50-8038-15a461b136e2
+
+	/// Forecast Units as short text for cards: 67.6M, 162.4K or 962, so small selections do not round to zero.
+	measure 'Card Forecast' =
+			VAR X = [Forecast Units]
+			RETURN IF ( ISBLANK ( X ), BLANK (), IF ( ABS ( X ) >= 1000000, FORMAT ( X / 1000000, "0.0" ) & "M", IF ( ABS ( X ) >= 10000, FORMAT ( X / 1000, "0.0" ) & "K", FORMAT ( X, "#,##0" ) ) ) )
+		displayFolder: 9 Page text
+		lineageTag: 338deb79-f06f-46a1-86d6-68191dd06f5c
+
+	/// Expected Lost Units as short text for cards. Simulated.
+	measure 'Card Expected Lost Units' =
+			VAR X = [Expected Lost Units]
+			RETURN IF ( ISBLANK ( X ), BLANK (), IF ( ABS ( X ) >= 1000000, FORMAT ( X / 1000000, "0.0" ) & "M", IF ( ABS ( X ) >= 10000, FORMAT ( X / 1000, "0.0" ) & "K", FORMAT ( X, "#,##0" ) ) ) )
+		displayFolder: 9 Page text
+		lineageTag: 12659a81-bf23-457b-a459-72ae57768ea4
+
+	/// Safety Stock Units as short text for cards. Simulated.
+	measure 'Card Safety Stock' =
+			VAR X = [Safety Stock Units]
+			RETURN IF ( ISBLANK ( X ), BLANK (), IF ( ABS ( X ) >= 1000000, FORMAT ( X / 1000000, "0.0" ) & "M", IF ( ABS ( X ) >= 10000, FORMAT ( X / 1000, "0.0" ) & "K", FORMAT ( X, "#,##0" ) ) ) )
+		displayFolder: 9 Page text
+		lineageTag: cef2a661-5417-4767-b1bd-8a4cd65c5c9a
+
+	/// Accuracy for cards. Says Not scored when the items in view were not in the backtest.
+	measure 'Card Accuracy' = IF ( ISBLANK ( [Accuracy] ), "Not scored", FORMAT ( [Accuracy], "0.0%" ) )
+		displayFolder: 9 Page text
+		lineageTag: c53a61e2-cfc9-46f7-81d7-0bb639c25a6c
+
+	/// Bias for cards. Says Not scored when the items in view were not in the backtest.
+	measure 'Card Lean' = IF ( ISBLANK ( [Lean] ), "Not scored", FORMAT ( [Lean], "+0.0%;-0.0%;0.0%" ) )
+		displayFolder: 9 Page text
+		lineageTag: 0951d85a-486e-41bf-8f79-d07fad7b6654
+
+	/// Simulated. Items with a 20% or higher chance of a stockout in at least one week. All items: 503.
+	measure 'Items at Risk' = CALCULATE ( COUNTROWS ( fact_stockout_risk ), fact_stockout_risk[worst_week_chance] >= 0.2 )
+		formatString: #,##0
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: 15b8be9f-85d9-482b-9adf-fd5114fbfdcb
+
+	/// Simulated. Chance an item runs out in at least one of the 12 weeks. Average over the items in view.
+	measure 'Chance of Any Stockout' = AVERAGE ( fact_stockout_risk[chance_of_any_stockout] )
+		formatString: 0.0%
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: b4dac3d5-89f4-43bf-a792-b00b10462ec5
+
+	/// Simulated. The highest weekly chance of a stockout for the item. Largest over the items in view.
+	measure 'Worst Week Chance' = MAX ( fact_stockout_risk[worst_week_chance] )
+		formatString: 0.0%
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: 00646ff7-47c2-4b71-8189-cb13725cdf4e
+
+	/// Simulated. Fill rate for a safety stock policy, from the service curve test. Whole range, not filtered by family.
+	measure 'Service Fill Rate' = AVERAGE ( fact_service_curve[fill_rate] )
+		formatString: 0.0%
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: f1457f55-a33a-484f-a6ca-90b4d6c7f53f
+
+	/// Simulated. Share of replenishment cycles with no stockout for a safety stock policy.
+	measure 'Service Cycle Service' = AVERAGE ( fact_service_curve[cycle_service] )
+		formatString: 0.0%
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: 97b6bce5-9979-46e4-af55-7786345049ab
+
+	/// Simulated. Safety stock units a policy needs, from the service curve test.
+	measure 'Service Safety Stock' = SUM ( fact_service_curve[safety_units] )
+		formatString: #,##0
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: 1763fd63-5a3f-4a06-8627-a1ba25d6420d
+
+	/// Simulated. Weeks of cover a policy needs.
+	measure 'Service Cover Weeks' = AVERAGE ( fact_service_curve[cover_weeks] )
+		formatString: 0.0
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: aa209996-15fa-42cf-ab65-0e4f5a6cd1c8
+
+	/// Stock page headline. Simulated. Changes with the filters.
+	measure 'Text Stock Headline' = "Simulated: " & [Card Expected Lost Units] & " units at risk, " & FORMAT ( [Planned Fill Rate], "0.0%" ) & " of demand served, " & FORMAT ( [Items at Risk], "#,##0" ) & " items likely to run short"
+		displayFolder: 9 Page text
+		lineageTag: 3e05f1dd-843c-4197-8af1-7dd2d1fde245
+
+	/// Stock page subtitle.
+	measure 'Text Stock Subtitle' = "Safety stock of " & [Card Safety Stock] & " units at a 95% service target. Lead times, late deliveries and starting stock are simulated, not observed."
+		displayFolder: 9 Page text
+		lineageTag: 193ce3bb-d01f-496c-b2ae-309fc57c90bb
+
+	/// Caption under the items at risk card.
+	measure 'Text Sub Items at Risk' = FORMAT ( DIVIDE ( [Items at Risk], COUNTROWS ( fact_stockout_risk ) ), "0.0%" ) & " of items, 20% or more in a week"
+		displayFolder: 9 Page text
+		lineageTag: 79218b61-9948-4c2f-9842-8c2c9df1c996
+
+	/// Caption under the safety stock card.
+	measure 'Text Sub Safety Stock' = "At a 95% service target (simulated)"
+		displayFolder: 9 Page text
+		lineageTag: 5797a799-f307-4496-b489-b66eeefe7d85
+
+	/// Caption under the weeks of cover card.
+	measure 'Text Sub Cover' = "Average end stock, in weeks of forecast"
+		displayFolder: 9 Page text
+		lineageTag: b9c58fc9-145c-4899-a81b-f9c1ac0368dd
+
+	/// Caption under the expected lost units card.
+	measure 'Text Sub Lost' = FORMAT ( 1 - [Planned Fill Rate], "0.0%" ) & " of forecast demand"
+		displayFolder: 9 Page text
+		lineageTag: 9da0e016-6e07-4eea-9bea-919a7b128b84
+
+	/// Simulated. Safety stock a policy needs as a share of what the 95% target needs, from the service curve test. All policies were tested on the same windows, so the ratio is valid even though the absolute units are not comparable with the cards.
+	measure 'Service Safety Index' = DIVIDE ( SUM ( fact_service_curve[safety_units] ), CALCULATE ( SUM ( fact_service_curve[safety_units] ), REMOVEFILTERS ( fact_service_curve ), fact_service_curve[policy] = "95.0% for every item" ) )
+		formatString: 0%
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: 9e1fe3f3-eff6-47a6-acdb-5e3ca7f9cbb8
+
+	/// Simulated lead time in weeks. Average over the items in view.
+	measure 'Lead Time Weeks' = AVERAGE ( fact_stockout_risk[sim_lead_time_weeks] )
+		formatString: 0.0
+		displayFolder: 3 Inventory and stockout risk
+		lineageTag: 5ee7999c-d215-40b5-bbc7-a56185f08907
+
+	/// Share of forecast units that belong to items scored in the backtest. All items: about 89%. New launches with under 52 weeks of history are not scored.
+	measure 'Backtest Coverage' = DIVIDE ( CALCULATE ( [Forecast Units], dim_item[backtest_lean] <> "not scored" ), [Forecast Units] )
+		formatString: 0.0%
+		displayFolder: 1 Demand and forecast
+		lineageTag: f47fdce7-a5be-4b1c-b666-2473ab02a8a4
+
+	/// Simulated. Share of demand filled in a scenario, as a fraction. Blank unless exactly one scenario row is in view.
+	measure 'Scenario Fill Rate' = IF ( COUNTROWS ( fact_scenarios ) = 1, DIVIDE ( AVERAGE ( fact_scenarios[fill_rate_pct] ), 100 ) )
+		formatString: 0.0%
+		displayFolder: 4 Scenarios and asks
+		lineageTag: 732ab5f3-9ab7-43bb-a5d6-8df83f2b675a
+
+	/// Simulated. Share of demand lost in a scenario, as a fraction. Blank unless exactly one scenario row is in view.
+	measure 'Scenario Lost Share' = IF ( COUNTROWS ( fact_scenarios ) = 1, DIVIDE ( AVERAGE ( fact_scenarios[lost_units_pct_of_demand] ), 100 ) )
+		formatString: 0.0%
+		displayFolder: 4 Scenarios and asks
+		lineageTag: b13192ef-f946-4439-aa73-671332192506
+
+	/// Simulated. Units lost over 12 weeks in a scenario.
+	measure 'Scenario Lost Units' = IF ( COUNTROWS ( fact_scenarios ) = 1, SUM ( fact_scenarios[lost_units] ) )
+		formatString: #,##0
+		displayFolder: 4 Scenarios and asks
+		lineageTag: fdcf06ee-5b78-4dfb-8f1f-74c9fe148b8f
+
+	/// Simulated. Safety stock units held in a scenario.
+	measure 'Scenario Safety Stock' = IF ( COUNTROWS ( fact_scenarios ) = 1, SUM ( fact_scenarios[safety_stock_units] ) )
+		formatString: #,##0
+		displayFolder: 4 Scenarios and asks
+		lineageTag: 63cc194e-1a8f-47c7-8aeb-6dd844c023b3
+
+	/// Simulated. Units ordered over 12 weeks in a scenario.
+	measure 'Scenario Units Ordered' = IF ( COUNTROWS ( fact_scenarios ) = 1, SUM ( fact_scenarios[units_ordered_12_weeks] ) )
+		formatString: #,##0
+		displayFolder: 4 Scenarios and asks
+		lineageTag: 173cdc35-50ec-4d9c-92f1-e4838ca3adb1
+
+	/// Simulated. Average weeks of stock cover in a scenario.
+	measure 'Scenario Weeks of Cover' = IF ( COUNTROWS ( fact_scenarios ) = 1, AVERAGE ( fact_scenarios[average_stock_weeks_of_cover] ) )
+		formatString: 0.0
+		displayFolder: 4 Scenarios and asks
+		lineageTag: 96cc7b79-216d-45f2-858e-1f38a6cc61d7
+
+	/// Simulated. Share of items with a 20% or higher chance of a stockout in some week.
+	measure 'Scenario Items at Risk Share' = IF ( COUNTROWS ( fact_scenarios ) = 1, DIVIDE ( AVERAGE ( fact_scenarios[share_of_items_pct] ), 100 ) )
+		formatString: 0.0%
+		displayFolder: 4 Scenarios and asks
+		lineageTag: c398d3c8-9679-4f61-860b-04c4d31fe6ef
+
+	/// Simulated. Safety stock of a scenario against the base case.
+	measure 'Scenario Safety Stock vs Base' = IF ( COUNTROWS ( fact_scenarios ) = 1, DIVIDE ( SUM ( fact_scenarios[safety_stock_units] ), CALCULATE ( SUM ( fact_scenarios[safety_stock_units] ), REMOVEFILTERS ( fact_scenarios ), fact_scenarios[scenario] = "Base case" ) ) - 1 )
+		formatString: +0%;-0%;0%
+		displayFolder: 4 Scenarios and asks
+		lineageTag: 34b4ecd5-333f-4063-910f-4e7aa950b3cf
+
+	/// Simulated. Fill rate of a scenario minus the base case, in percentage points.
+	measure 'Scenario Fill Rate vs Base' = IF ( COUNTROWS ( fact_scenarios ) = 1, ( [Scenario Fill Rate] - CALCULATE ( [Scenario Fill Rate], REMOVEFILTERS ( fact_scenarios ), fact_scenarios[scenario] = "Base case" ) ) * 100 )
+		formatString: +0.0" pts";-0.0" pts";0.0" pts"
+		displayFolder: 4 Scenarios and asks
+		lineageTag: 80487157-af6e-4235-87a9-0f96b2dddf63
+
+	/// Caption under a scenario tile.
+	measure 'Text Scenario Caption' = IF ( COUNTROWS ( fact_scenarios ) = 1, FORMAT ( [Scenario Lost Share], "0.0%" ) & " lost, " & FORMAT ( [Scenario Safety Stock] / 1000000, "0.0" ) & "M safety stock" )
+		displayFolder: 9 Page text
+		lineageTag: 85e986c9-2773-4510-8d48-0a7dbf67c160
+
+	/// Scenarios page headline. Reads scenarios by name.
+	measure 'Text Scenario Headline' =
+			VAR Base = CALCULATE ( [Scenario Fill Rate], REMOVEFILTERS ( fact_scenarios ), fact_scenarios[scenario] = "Base case" )
+			VAR Unplanned = CALCULATE ( [Scenario Fill Rate], REMOVEFILTERS ( fact_scenarios ), fact_scenarios[scenario] = "Lead times 1 week longer, not planned for" )
+			RETURN "One week longer lead time, not planned for, drops fill rate from " & FORMAT ( Base, "0.0%" ) & " to " & FORMAT ( Unplanned, "0.0%" )
+		displayFolder: 9 Page text
+		lineageTag: b2f409dd-e1b1-45af-ad23-57edf677e45c
+
+	/// Scenarios page subtitle. Reads scenarios by name.
+	measure 'Text Scenario Subtitle' =
+			VAR Planned = CALCULATE ( [Scenario Fill Rate], REMOVEFILTERS ( fact_scenarios ), fact_scenarios[scenario] = "Lead times 1 week longer, planned for" )
+			VAR Extra = CALCULATE ( [Scenario Safety Stock vs Base], REMOVEFILTERS ( fact_scenarios ), fact_scenarios[scenario] = "Lead times 1 week longer, planned for" )
+			RETURN "Planning for it holds fill rate at " & FORMAT ( Planned, "0.0%" ) & " and needs " & FORMAT ( Extra, "0%" ) & " more safety stock. Simulated: compare scenarios with each other, not with real service levels."
+		displayFolder: 9 Page text
+		lineageTag: 3166d1a7-b5f3-4397-9a55-4d13c4809b78
+
+	/// Subtitle of the loss breakdown chart: share of the base case loss that comes from late deliveries.
+	measure 'Text Loss Driver' =
+			VAR Base = CALCULATE ( [Scenario Lost Share], REMOVEFILTERS ( fact_scenarios ), fact_scenarios[scenario] = "Base case" )
+			VAR NoLate = CALCULATE ( [Scenario Lost Share], REMOVEFILTERS ( fact_scenarios ), fact_scenarios[scenario] = "Plus a simulated starting stock" )
+			RETURN "Simulated late deliveries cause " & FORMAT ( DIVIDE ( Base - NoLate, Base ), "0%" ) & " of the base case loss"
+		displayFolder: 9 Page text
+		lineageTag: 37f0f39c-aaac-450a-bb71-62406b94c9f5
+
+	/// Demand plan (forecast) units, from the supply table. Used for the weekly plan against orders chart.
+	measure 'Plan Units' = SUM ( fact_supply_by_week[forecast_units] )
+		formatString: #,##0
+		displayFolder: 2 Supply vs run rate
+		lineageTag: c014e7d5-5e7a-4531-8907-d5815c76950c
+
+	/// Simulated order units of the base case per week. Simulated.
+	measure 'Simulated Orders' = SUM ( fact_supply_by_week[orders_units] )
+		formatString: #,##0
+		displayFolder: 2 Supply vs run rate
+		lineageTag: dd5cb067-b44a-40ba-985d-15a206c66f9b
+
+	/// Recent run rate per week, drawn as a reference line.
+	measure 'Run Rate Line' = SUM ( fact_supply_by_week[run_rate_units] )
+		formatString: #,##0
+		displayFolder: 2 Supply vs run rate
+		lineageTag: 16b4b580-32a2-4279-9965-ee037a1e67bc
+
+	/// Share of expected lost units held by the items of one selected list (blank otherwise).
+	measure 'List Share of Lost Units' = IF ( COUNTROWS ( fact_list_coverage ) = 1, DIVIDE ( AVERAGE ( fact_list_coverage[share_of_expected_lost_units_pct] ), 100 ) )
+		formatString: 0%
+		displayFolder: 4 Scenarios and asks
+		lineageTag: c99a146c-8d71-45e2-a881-06ee46aed987
+
+	/// Caption for the weekly list tile.
+	measure 'Text List Caption' = IF ( COUNTROWS ( fact_list_coverage ) = 1, FORMAT ( SUM ( fact_list_coverage[items] ), "#,##0" ) & " items: planner queue plus top 50 stockout list" )
+		displayFolder: 9 Page text
+		lineageTag: d14839dd-d12f-4b60-8b9e-4268916e24e6
+
+	/// Headline of the S&OP decisions page.
+	measure 'Text SOP Headline' = "Five approvals this cycle. The plan sits " & FORMAT ( ABS ( [Plan vs Run Rate %] ), "0.0%" ) & IF ( [Plan vs Run Rate %] < 0, " under", " over" ) & " recent sales, simulated orders " & FORMAT ( ABS ( [Orders vs Run Rate %] ), "0.0%" ) & IF ( [Orders vs Run Rate %] < 0, " under", " over" )
+		displayFolder: 9 Page text
+		lineageTag: b1757a65-1760-4316-82f5-bc7add64dc1b
+
+	/// Safety stock saved by locking the promotion calendar 8 weeks ahead, as a share of safety stock. Simulated. About 8.7%.
+	measure 'Calendar Lock Saving' = DIVIDE ( CALCULATE ( AVERAGE ( fact_calendar_lock[saved_pct_of_safety_stock] ), fact_calendar_lock[calendar_locked_weeks_ahead] = 8 ), 100 )
+		formatString: 0.0%
+		displayFolder: 4 Scenarios and asks
+		lineageTag: 864d1da7-22b8-414c-a82b-9b2ea9ab360e
+
+	column Column
+		dataType: string
+		isHidden
+		lineageTag: ce5eca24-814b-4b1e-bb38-6b189a8e9fbb
+		sourceColumn: Column
+
+	partition _Measures = m
+		mode: import
+		source = let T = #table(type table [Column = text], {}) in T
+

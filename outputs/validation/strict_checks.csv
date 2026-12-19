@@ -1,0 +1,9 @@
+check,detail,value,note
+"planning range coverage, strict",store level,0.8197,"mean over the last 3 dates, champion and calibration both from known outcomes only"
+"planning range coverage, strict","item level, stores added up",0.8163,"mean over the last 3 dates, champion and calibration both from known outcomes only"
+"champion choice, strict","method chosen on known outcomes only: steady lgbm_promotion, variable lgbm_promotion, occasional tsb, lumpy tsb",,"full sample choice: steady lgbm_promotion, variable lgbm_promotion, occasional lgbm_promotion, lumpy lgbm_promotion"
+champion on the last 3 dates,strict choice: WAPE,0.3155,bias -0.007
+champion on the last 3 dates,full sample choice: WAPE,0.3147,bias -0.007
+champion on the last 3 dates,benchmark 13 week average with calendar: WAPE,0.3491,bias +0.024
+"safety stock at 95%, dates 4 to 8",forward only,0.9912,"cycle service 0.975, safety units 32,124,510, windows 17,359"
+"safety stock at 95%, dates 4 to 8",leave one out (main pipeline),0.99,"cycle service 0.970, safety units 29,184,245, windows 17,359"

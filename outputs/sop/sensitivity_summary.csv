@@ -1,0 +1,9 @@
+setting,kind,lost_pct_at_95,lost_pct_at_99,safety_stock_at_95_units,stock_ratio_99_vs_95,stock_per_unit_won_back_95_to_97,stock_per_unit_won_back_97_to_99,stock_per_unit_won_back_95_to_99,target_per_unit_won_back_95_to_99,lost_pct_reacting_in_1_week,lost_pct_never_reacting,points_lost_per_week_of_delay,peak_week_orders_vs_run_rate_when_reacting_in_1_week,queue_share_of_lost_pct,queue_plus_top50_share_of_lost_pct,share_of_loss_from_late_deliveries_pct
+Late deliveries x0.5,Late deliveries,5.9542,2.6832,6272485.4369,2.1186,1.6818,2.9206,2.4206,3.1222,6.7372,10.8481,0.4387,1.884,12.2791,22.2968,31.0558
+Late deliveries x1,Late deliveries,7.5922,3.4329,6272485.4369,2.1186,1.2685,2.2051,1.8305,2.4554,8.6418,13.5414,0.5355,1.884,11.7778,21.0025,45.9301
+Late deliveries x1.5,Late deliveries,9.0881,4.1824,6272485.4369,2.1186,1.0379,1.7923,1.4943,2.0818,10.3877,15.8446,0.6023,1.884,11.5213,19.9864,54.83
+Late deliveries x2,Late deliveries,10.4838,4.94,6272485.4369,2.1186,0.889,1.5206,1.2743,1.8422,12.009,17.8684,0.6496,1.884,11.3217,19.7193,60.8434
+Lead times -1 week,Lead times,9.1334,4.2986,4246313.6051,2.1599,0.7689,1.3158,1.1326,1.4828,9.6781,14.8823,0.5367,1.3449,12.3574,21.1082,
+Lead times +1 week,Lead times,7.5558,4.5362,9216621.5931,2.1386,2.3408,4.5303,3.5336,5.0584,9.7511,13.9056,0.5109,2.3636,12.1246,21.5208,
+Starting stock x0.5,Starting stock,10.6937,6.7989,6272485.4369,2.1186,1.3897,2.3715,1.9806,2.6221,12.3746,17.2336,0.5292,2.2451,11.9884,20.616,
+Starting stock x1.5,Starting stock,7.0109,3.0452,6272485.4369,2.1186,1.2614,2.1892,1.8244,2.5752,7.4901,12.4978,0.5511,1.2722,11.6886,21.1203,

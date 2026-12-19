@@ -1,0 +1,68 @@
+/// Each option under each of the four sized asks. One row per ask and option, select one. Simulated.
+table fact_asks
+	lineageTag: 19ceab04-3461-425b-b754-fd7ff05beece
+
+	column ask
+		dataType: string
+		lineageTag: 55ffec15-fbc0-4189-ba1f-1af11aa35b06
+		sourceColumn: ask
+
+	column option
+		dataType: string
+		lineageTag: 6cf3f6d2-387d-4504-8764-d0e14ea40b87
+		sourceColumn: option
+
+	column fill_rate_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 7db8727d-2c64-4a4a-a590-60c800af7d62
+		summarizeBy: average
+		sourceColumn: fill_rate_pct
+
+	column lost_units_pct_of_demand
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 2550f2f7-7450-43e9-bbf1-54c10d07433f
+		summarizeBy: average
+		sourceColumn: lost_units_pct_of_demand
+
+	column lost_share_change_points
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 08ae4da7-cbf3-44e0-8071-22e582d751b4
+		sourceColumn: lost_share_change_points
+
+	column units_recovered_vs_reference
+		dataType: double
+		formatString: #,##0
+		lineageTag: 43b1fc8b-563d-42f5-b79e-214a3c9dd745
+		sourceColumn: units_recovered_vs_reference
+
+	column safety_stock_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: fef50490-3d33-4acb-b1d2-3345464c4a23
+		sourceColumn: safety_stock_units
+
+	column safety_stock_change_units
+		dataType: double
+		formatString: #,##0
+		lineageTag: c12333e1-ae9a-4ef0-a601-7fceea690f20
+		sourceColumn: safety_stock_change_units
+
+	column extra_orders_12_weeks
+		dataType: double
+		formatString: #,##0
+		lineageTag: 85128674-a4a3-481a-a275-804d1b738488
+		sourceColumn: extra_orders_12_weeks
+
+	column extra_orders_first_4_weeks
+		dataType: double
+		formatString: #,##0
+		lineageTag: 5dd781ca-af80-4ecc-a43f-383ef9184bb5
+		sourceColumn: extra_orders_first_4_weeks
+
+	partition fact_asks = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_asks.csv"), {{"ask", type text}, {"option", type text}, {"fill_rate_pct", type number}, {"lost_units_pct_of_demand", type number}, {"lost_share_change_points", type number}, {"units_recovered_vs_reference", type number}, {"safety_stock_units", type number}, {"safety_stock_change_units", type number}, {"extra_orders_12_weeks", type number}, {"extra_orders_first_4_weeks", type number}}, "en-US") in T
+

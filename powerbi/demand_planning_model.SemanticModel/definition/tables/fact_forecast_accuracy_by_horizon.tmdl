@@ -1,0 +1,45 @@
+/// Accuracy of the forecast and the benchmark by weeks ahead.
+table fact_forecast_accuracy_by_horizon
+	lineageTag: b9eeb58e-54ab-462b-b404-d63e983789d1
+
+	column level
+		dataType: string
+		lineageTag: c0b15d9c-ea04-4d00-a6fe-5a5ab78c85b4
+		sourceColumn: level
+
+	column weeks_ahead
+		dataType: string
+		isHidden
+		lineageTag: fc7425aa-fa05-4f41-817a-83d007443a55
+		sourceColumn: weeks_ahead
+
+	column accuracy_model
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ab2e2510-7a4e-436e-9e3a-1945d9ea668a
+		summarizeBy: average
+		sourceColumn: accuracy_model
+
+	column accuracy_benchmark
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 13498ac3-02d9-4ac3-afd4-6104343a6703
+		summarizeBy: average
+		sourceColumn: accuracy_benchmark
+
+	column weeks_ahead_sort = IF ( fact_forecast_accuracy_by_horizon[weeks_ahead] = "all 12", 0, VALUE ( fact_forecast_accuracy_by_horizon[weeks_ahead] ) )
+		dataType: int64
+		isHidden
+		lineageTag: 635eef5b-a0c7-4a43-9e91-eea75c6a25c4
+		summarizeBy: none
+
+	column weeks_ahead_label = IF ( fact_forecast_accuracy_by_horizon[weeks_ahead] = "all 12", "All 12 weeks", "Week " & fact_forecast_accuracy_by_horizon[weeks_ahead] )
+		dataType: string
+		lineageTag: 4077b7bb-4c0a-4bd1-95e4-003c0c003628
+		summarizeBy: none
+		sortByColumn: weeks_ahead_sort
+
+	partition fact_forecast_accuracy_by_horizon = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_forecast_accuracy_by_horizon.csv"), {{"level", type text}, {"weeks_ahead", type text}, {"accuracy_model", type number}, {"accuracy_benchmark", type number}}, "en-US") in T
+

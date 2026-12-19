@@ -1,0 +1,451 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 379,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "dim_family",
+          "nodeLineageTag": "064a08ae-d0ec-4efa-81e6-46ebfeedf2f3",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 209
+          },
+          "nodeIndex": "dim_item",
+          "nodeLineageTag": "7f90c319-ec85-4ae2-9e24-e0e48081ad5a",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 14,
+            "y": 597
+          },
+          "nodeIndex": "dim_week",
+          "nodeLineageTag": "fb911e70-67d6-4927-9237-4916333a6638",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 827
+          },
+          "nodeIndex": "fact_asks",
+          "nodeLineageTag": "19ceab04-3461-425b-b754-fd7ff05beece",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 26
+        },
+        {
+          "location": {
+            "x": 267,
+            "y": 820
+          },
+          "nodeIndex": "fact_break_even",
+          "nodeLineageTag": "83ca3b83-e458-461c-b52d-ec2a61c915b5",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 535,
+            "y": 834
+          },
+          "nodeIndex": "fact_calendar_lock",
+          "nodeLineageTag": "83c4fd55-d45d-466c-8f2e-f60bf67c5db2",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 366,
+            "y": 388
+          },
+          "nodeIndex": "fact_forecast",
+          "nodeLineageTag": "62123220-8114-482f-a1fd-367c89e74a06",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1930,
+            "y": 832
+          },
+          "nodeIndex": "fact_forecast_accuracy_by_horizon",
+          "nodeLineageTag": "b9eeb58e-54ab-462b-b404-d63e983789d1",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 832,
+            "y": 819
+          },
+          "nodeIndex": "fact_forecast_scores_ranges",
+          "nodeLineageTag": "f826b23f-48c5-4c79-8cce-db97cab8d438",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 27
+        },
+        {
+          "location": {
+            "x": 1117,
+            "y": 823
+          },
+          "nodeIndex": "fact_forecast_scores_scaled",
+          "nodeLineageTag": "16bde064-dc2e-44ba-b8a1-f0785838172a",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1380,
+            "y": 820
+          },
+          "nodeIndex": "fact_forecast_value_added",
+          "nodeLineageTag": "6136ccce-c757-435c-955d-3b6ab77be33e",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 28
+        },
+        {
+          "location": {
+            "x": 730,
+            "y": 0
+          },
+          "nodeIndex": "fact_history_family_week",
+          "nodeLineageTag": "236ccaaa-90a8-49f4-aa99-280981de2721",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1105,
+            "y": 0
+          },
+          "nodeIndex": "fact_item_accuracy",
+          "nodeLineageTag": "35559170-f9f6-40c7-a71b-7140e14809b7",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1651,
+            "y": 822
+          },
+          "nodeIndex": "fact_list_coverage",
+          "nodeLineageTag": "6dda9aac-e268-4ac6-8a0d-133241a546ca",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 29
+        },
+        {
+          "location": {
+            "x": 1002,
+            "y": 425
+          },
+          "nodeIndex": "fact_option_orders_by_week",
+          "nodeLineageTag": "d733496f-1836-4112-9ce6-72615aaad752",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 8,
+            "y": 373
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "f7efaa77-2c2e-4eaf-8192-a344c4f00c41",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 30
+        },
+        {
+          "location": {
+            "x": 3572,
+            "y": 840
+          },
+          "nodeIndex": "fact_option_runs",
+          "nodeLineageTag": "f10cb521-8940-457d-ba84-82fed2192f83",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 2545,
+            "y": 664
+          },
+          "nodeIndex": "fact_order_lots",
+          "nodeLineageTag": "f5421ff2-6155-466d-8a6f-30036434a0da",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 1407,
+            "y": 1
+          },
+          "nodeIndex": "fact_planner_queue",
+          "nodeLineageTag": "c2e5ea66-39e1-425c-8534-f8c47e4f4e76",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 3826,
+            "y": 793
+          },
+          "nodeIndex": "fact_promo_split_weekly",
+          "nodeLineageTag": "c3fba8ad-7ee7-4f7d-83e1-0fb4f5f7d811",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 2235,
+            "y": 674
+          },
+          "nodeIndex": "fact_promo_uplift",
+          "nodeLineageTag": "24232099-cc15-417e-8f63-e1606ae96ba9",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 2422,
+            "y": 813
+          },
+          "nodeIndex": "fact_scenarios",
+          "nodeLineageTag": "62dfe07e-8715-4994-b8b5-a8a67eeaa646",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 678,
+            "y": 423
+          },
+          "nodeIndex": "fact_scenarios_by_week",
+          "nodeLineageTag": "63314560-6989-4163-9358-232641d0800b",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 18
+        },
+        {
+          "location": {
+            "x": 2182,
+            "y": 828
+          },
+          "nodeIndex": "fact_sensitivity",
+          "nodeLineageTag": "cb178b4d-e54d-4573-a882-67c2af35357e",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 19
+        },
+        {
+          "location": {
+            "x": 2674,
+            "y": 818
+          },
+          "nodeIndex": "fact_service_curve",
+          "nodeLineageTag": "da0f4900-9e82-4a51-b7e0-17e943c9d382",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 20
+        },
+        {
+          "location": {
+            "x": 1305,
+            "y": 449
+          },
+          "nodeIndex": "fact_shipment_plan",
+          "nodeLineageTag": "6bc91f89-d65f-47b8-9438-6c53d9f1dbcc",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 21
+        },
+        {
+          "location": {
+            "x": 1956,
+            "y": 660
+          },
+          "nodeIndex": "fact_sim_assumptions",
+          "nodeLineageTag": "d679af78-ab17-41c7-9664-808c016df1df",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 22
+        },
+        {
+          "location": {
+            "x": 1214,
+            "y": 239
+          },
+          "nodeIndex": "fact_stockout_risk",
+          "nodeLineageTag": "b5d41cf1-5e6b-43fa-a241-526e7c624adb",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 23
+        },
+        {
+          "location": {
+            "x": 402,
+            "y": 0
+          },
+          "nodeIndex": "fact_supply_by_family_week",
+          "nodeLineageTag": "18c67b8d-8201-4ded-8b74-94af72aa3b36",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 24
+        },
+        {
+          "location": {
+            "x": 699,
+            "y": 209
+          },
+          "nodeIndex": "fact_supply_by_week",
+          "nodeLineageTag": "93a56aed-07e5-4638-a3cc-a71aa9e8a16c",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 25
+        },
+        {
+          "location": {
+            "x": 1693,
+            "y": 670.5
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "77a1a2b9-1ca6-4610-960a-4b4f7e5ca1ee",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4110,
+            "y": 392.5
+          },
+          "nodeIndex": "fact_item_horizon_accuracy",
+          "nodeLineageTag": "443c714b-575e-47fe-8aa0-6c1201726ff2",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4394,
+            "y": 392.5
+          },
+          "nodeIndex": "fact_backtest_by_cycle",
+          "nodeLineageTag": "21f18405-bbdf-45ce-b852-a9458f66ffb9",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

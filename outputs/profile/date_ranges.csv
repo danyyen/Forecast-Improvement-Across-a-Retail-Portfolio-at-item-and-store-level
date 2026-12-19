@@ -1,0 +1,7 @@
+step,note,start,end,kind,weeks,test_dates
+Sales data we have,Daily sales as delivered,2013-01-01,2017-08-15,history,241.14285714285714,
+Clean window used by every model,Complete from this week on,2015-06-08,2017-08-13,used,114.0,
+Segments measured on,Last 52 weeks,2016-08-15,2017-08-13,used,52.0,
+Seasons read from,Two yearly cycles,2015-06-08,2017-06-11,used,105.0,
+Test forecasts scored on,"8 test dates, each forecasting 12 weeks ahead",2016-11-07,2017-08-13,used,40.0,"2016-10-31, 2016-11-28, 2016-12-26, 2017-01-23, 2017-02-20, 2017-03-20, 2017-04-17, 2017-05-15"
+Forecast for the next 12 weeks,From the last complete week,2017-08-14,2017-11-05,forecast,12.0,

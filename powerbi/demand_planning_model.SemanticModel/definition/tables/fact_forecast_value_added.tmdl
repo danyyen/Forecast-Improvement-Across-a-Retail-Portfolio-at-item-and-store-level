@@ -1,0 +1,63 @@
+/// Accuracy of each forecasting layer, showing what each step adds.
+table fact_forecast_value_added
+	lineageTag: 6136ccce-c757-435c-955d-3b6ab77be33e
+
+	column reading
+		dataType: string
+		lineageTag: a42bfc4f-7c99-437b-9620-9c13bbddd351
+		sourceColumn: reading
+
+	column layer
+		dataType: string
+		lineageTag: df1af646-6a92-4655-b851-2062a86cfe7b
+		sourceColumn: layer
+
+	column layer_name
+		dataType: string
+		lineageTag: b8ac25ae-426e-4a58-8ccf-a8b58fcdbdd7
+		sourceColumn: layer_name
+
+	column series_weeks
+		dataType: double
+		formatString: #,##0
+		lineageTag: 598e25c2-ac4f-42be-bb6b-9e655b8e9249
+		sourceColumn: series_weeks
+
+	column wape_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: f58f0a67-ade5-4f5e-975e-41b3ec1dead8
+		summarizeBy: average
+		sourceColumn: wape_pct
+
+	column accuracy_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 862c6edc-5c23-4a97-a249-e0f784ec8b0c
+		summarizeBy: average
+		sourceColumn: accuracy_pct
+
+	column bias_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: ded57f09-eb70-4cb0-99c6-ec61a7d6f581
+		summarizeBy: average
+		sourceColumn: bias_pct
+
+	column gain_points
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 0ac677c5-28ec-4c7b-91d0-d32eb78a3330
+		sourceColumn: gain_points
+
+	column share_of_units_pct
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 7e734beb-40cf-42d4-9d4f-a8d2d54c5ce6
+		summarizeBy: average
+		sourceColumn: share_of_units_pct
+
+	partition fact_forecast_value_added = m
+		mode: import
+		source = let T = Table.TransformColumnTypes(fnReadCsv("fact_forecast_value_added.csv"), {{"reading", type text}, {"layer", type text}, {"layer_name", type text}, {"series_weeks", type number}, {"wape_pct", type number}, {"accuracy_pct", type number}, {"bias_pct", type number}, {"gain_points", type number}, {"share_of_units_pct", type number}}, "en-US") in T
+
