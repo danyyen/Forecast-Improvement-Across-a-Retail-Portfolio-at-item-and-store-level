@@ -1,6 +1,6 @@
 duckdb==1.4.5
 pandas==2.3.3
-numpy==2.0.2
+numpy==2.5.5
 pyarrow==21.0.0
 matplotlib==3.9.4
 pytest==8.4.2
