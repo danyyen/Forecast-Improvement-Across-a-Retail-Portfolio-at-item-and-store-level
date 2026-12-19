@@ -1,10 +1,22 @@
 version: 2
 updates:
+  # The numerical packages are pinned on purpose: the saved results, the figures and the numbers in the reports were
+  # produced with these exact versions, so a bump is a deliberate change made on a branch, not an automatic proposal.
   - package-ecosystem: pip
     directory: "/"
     schedule:
       interval: monthly
     open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: "numpy"
+      - dependency-name: "pandas"
+      - dependency-name: "pyarrow"
+      - dependency-name: "duckdb"
+      - dependency-name: "lightgbm"
+      - dependency-name: "xgboost"
+      - dependency-name: "statsforecast"
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
