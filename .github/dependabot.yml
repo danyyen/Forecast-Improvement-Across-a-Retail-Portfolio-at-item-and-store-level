@@ -1,22 +1,13 @@
 version: 2
 updates:
-  # The numerical packages are pinned on purpose: the saved results, the figures and the numbers in the reports were
-  # produced with these exact versions, so a bump is a deliberate change made on a branch, not an automatic proposal.
+  # Package versions are pinned in requirements.txt on purpose: the saved results, the figures and the numbers in the
+  # reports were produced with these exact versions, and a new version can change a forecast or need a newer Python.
+  # Version update pull requests are off (limit 0). GitHub still raises security alerts and security fixes on its own.
   - package-ecosystem: pip
     directory: "/"
     schedule:
       interval: monthly
-    open-pull-requests-limit: 3
-    ignore:
-      - dependency-name: "numpy"
-      - dependency-name: "pandas"
-      - dependency-name: "pyarrow"
-      - dependency-name: "duckdb"
-      - dependency-name: "lightgbm"
-      - dependency-name: "xgboost"
-      - dependency-name: "statsforecast"
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
+    open-pull-requests-limit: 0
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
