@@ -24,7 +24,7 @@ This project follows the habits of a small analytics team: work happens on branc
 * Run the pipeline on a schedule against a small sample to catch breakage early.
 * Publish the report to a Power BI workspace from the release job once one exists.
 * Add Python 3.11 to a test matrix when the pinned packages allow it.
-* Dependabot (`.github/dependabot.yml`) opens a monthly pull request for GitHub Action updates and for minor updates of the other packages. The numerical packages the results depend on are pinned and ignored on purpose, because a new version can change a forecast.
+* Dependabot (`.github/dependabot.yml`) opens a monthly pull request for GitHub Action updates only. Package versions are pinned on purpose, because a new version can change a forecast or need a newer Python, so version bumps are made by hand on a branch. GitHub still raises security alerts for the pinned packages.
 
 ## Running the same checks locally
 
